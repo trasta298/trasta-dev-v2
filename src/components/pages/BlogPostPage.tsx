@@ -67,7 +67,7 @@ export function BlogPostPage({
             <Component />
           </Article>
           <div className="post-page__foot">
-            <PostEnd key={slug} sticker={frontmatter.sticker} />
+            <PostEnd key={slug} locale={locale} sticker={frontmatter.sticker} />
             <div className="post-page__actions">
               <ShareButtons
                 title={frontmatter.title}

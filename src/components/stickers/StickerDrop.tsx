@@ -5,7 +5,18 @@ import { getSticker } from '../../lib/stickers/sticker'
 import './sticker-drop.css'
 
 /** size は絵柄の縦横の平均 (px)。細長いものも丸いものも同じくらいの大きさに見える */
-export type DropItem = { name: string; size: number }
+export type DropItem = {
+  name: string
+  size: number
+  /** 押せるシールの読み上げ名。onTap と一緒に指定する */
+  label?: string
+  onTap?: (board: DropBoard) => void
+}
+
+type DropBoard = {
+  drop: (item: DropItem) => void
+  shake: (strength?: number) => void
+}
 
 /**
  * 画面に入ると、シールが上から落ちて積もる場所。
@@ -34,17 +45,20 @@ export function StickerDrop({
       const world = createWorld(board, { scrollable: true })
       cleanups.push(() => world.destroy())
       const scale = window.innerWidth < 640 ? 0.78 : 1
-      pickRef.current().forEach(({ name, size }, i) => {
+      let count = 0
+      const drop = ({ name, size, label, onTap }: DropItem) => {
+        const i = count++
         const [, , width, height] = getSticker(name)!.viewBox
-        const timer = window.setTimeout(
-          () =>
-            world.addSticker(name, size * scale * Math.sqrt(width / height), {
-              x: board.clientWidth * (0.2 + 0.6 * ((0.3 + i * 0.618) % 1)),
-              y: world.reduced ? 60 : -50,
-              angle: ((i % 3) - 1) * 0.3,
-            }),
-          world.reduced ? 0 : i * 190,
-        )
+        world.addSticker(name, size * scale * Math.sqrt(width / height), {
+          x: board.clientWidth * (0.2 + 0.6 * ((0.3 + i * 0.618) % 1)),
+          y: world.reduced ? 60 : -50,
+          angle: ((i % 3) - 1) * 0.3,
+          label,
+          onTap: onTap && (() => onTap({ drop, shake: world.shake })),
+        })
+      }
+      pickRef.current().forEach((item, i) => {
+        const timer = window.setTimeout(() => drop(item), world.reduced ? 0 : i * 190)
         cleanups.push(() => window.clearTimeout(timer))
       })
       const drawing = attachDrawing(canvasRef.current!, {
@@ -81,8 +95,8 @@ export function StickerDrop({
   }, [])
 
   return (
-    <div className={`sticker-drop ${className ?? ''}`} ref={boardRef} aria-hidden>
-      <canvas ref={canvasRef} className="drawing" />
+    <div className={`sticker-drop ${className ?? ''}`} ref={boardRef}>
+      <canvas ref={canvasRef} className="drawing" aria-hidden />
     </div>
   )
 }

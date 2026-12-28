@@ -262,10 +262,13 @@ export function createWorld(
       toy.element.remove()
       wake()
     },
-    shake() {
+    shake(strength = 1) {
       for (const { body } of toys) {
-        Body.setVelocity(body, { x: (Math.random() - 0.5) * 16, y: -8 - Math.random() * 11 })
-        Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.3)
+        Body.setVelocity(body, {
+          x: (Math.random() - 0.5) * 16 * strength,
+          y: (-8 - Math.random() * 11) * strength,
+        })
+        Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.3 * strength)
       }
       wake()
     },
