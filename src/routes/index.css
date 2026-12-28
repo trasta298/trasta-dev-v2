@@ -28,9 +28,10 @@
   font-size: clamp(4.6rem, 12.5vw, 11.5rem);
   letter-spacing: -0.02em;
   line-height: 1;
-  -webkit-text-stroke: 3px var(--ink);
+  /* フチと影は字に比例させる。影はフチの上に描かれるので、小さい字に太い影を付けるとフチが欠ける */
+  -webkit-text-stroke: min(3px, 0.019em) var(--ink);
   paint-order: stroke;
-  text-shadow: 5px 6px 0 var(--title-shadow);
+  text-shadow: min(5px, 0.032em) min(6px, 0.038em) 0 var(--title-shadow);
 }
 
 .home__title p {
