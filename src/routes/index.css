@@ -30,7 +30,13 @@
   line-height: 1;
   -webkit-text-stroke: 3px var(--ink);
   paint-order: stroke;
-  text-shadow: 5px 6px 0 var(--title-shadow);
+  text-shadow: 0.032em 0.038em 0 var(--ink);
+}
+
+/* 暗い紙では影が沈んで字がつぶれるので、シールと同じ白フチにする */
+:root.dark .home__title h1 {
+  -webkit-text-stroke: 0.09em #fff;
+  text-shadow: none;
 }
 
 .home__title p {
