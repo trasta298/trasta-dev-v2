@@ -3,6 +3,7 @@ import type { Locale } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
 import { getWorkBySlug } from '../../lib/content/works'
 import type { WorkFrontmatter } from '../../lib/content/types'
+import { ZoomImage } from '../embeds/ZoomImage'
 import { Sticker } from '../stickers/Sticker'
 
 export type WorkDetailPageProps = {
@@ -53,10 +54,11 @@ export function WorkDetailPage({ locale, slug, frontmatter }: WorkDetailPageProp
       </header>
 
       {frontmatter.image ? (
-        <img
+        <ZoomImage
           className="work-page__image"
           src={frontmatter.image}
           alt={frontmatter.title}
+          loading="eager"
           fetchPriority="high"
         />
       ) : null}

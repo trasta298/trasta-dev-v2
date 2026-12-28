@@ -1,17 +1,21 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { useLocale } from '../../lib/i18n/locale'
+import { getDict } from '../../lib/i18n/dict'
+import './dialog.css'
 
-export function NoteDialog({
+export function Dialog({
+  className,
   label,
-  closeLabel,
   onClose,
   children,
 }: {
+  className: string
   label: string
-  closeLabel: string
   onClose: () => void
   children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const dict = getDict(useLocale())
 
   useEffect(() => {
     ref.current?.showModal()
@@ -20,7 +24,7 @@ export function NoteDialog({
   return (
     <dialog
       ref={ref}
-      className="note"
+      className={`dialog ${className}`}
       aria-label={label}
       onClose={onClose}
       onClick={(e) => {
@@ -30,8 +34,8 @@ export function NoteDialog({
       {children}
       <button
         type="button"
-        className="note__close"
-        aria-label={closeLabel}
+        className="dialog__close"
+        aria-label={dict.close}
         onClick={() => ref.current?.close()}
       >
         <svg viewBox="0 0 16 16" aria-hidden>

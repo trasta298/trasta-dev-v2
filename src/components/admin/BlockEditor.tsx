@@ -62,7 +62,9 @@ export function BlockEditor(props: BlockEditorProps) {
     >
       {photo ? (
         <>
-          <BlockView source={block.source} />
+          <div inert>
+            <BlockView source={block.source} />
+          </div>
           <PhotoFields
             photo={photo}
             onChange={(next) => props.onChange(writePhoto(next))}

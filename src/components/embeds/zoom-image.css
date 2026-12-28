@@ -1,0 +1,69 @@
+.zoom {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--wobble);
+  cursor: zoom-in;
+}
+
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.viewer::backdrop {
+  background: var(--backdrop-photo);
+}
+
+.viewer__scroll {
+  container-type: size;
+  display: grid;
+  place-content: safe center;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* 小さい画像は記事の中より縮まないよう、元の 2 倍までは引き伸ばす */
+.viewer__image {
+  --fit: min(100cqw - 2rem, (100cqh - 2rem) * var(--w) / var(--h), var(--w) * 2px);
+  width: var(--fit);
+  margin: 1rem;
+  border-radius: var(--wobble);
+  cursor: zoom-out;
+  animation: viewer-in 320ms var(--ease-soft);
+}
+
+.viewer__image[data-shrunk]:not(.viewer__image--enlarged) {
+  cursor: zoom-in;
+}
+
+.viewer__image--enlarged {
+  width: max(var(--fit), min(var(--fit) * 3, var(--w) * 1px));
+}
+
+/* 透過画像が背景に溶けないよう、紙の色を敷く */
+.viewer__image img {
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
+  background: var(--paper);
+}
+
+.viewer .dialog__close {
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}

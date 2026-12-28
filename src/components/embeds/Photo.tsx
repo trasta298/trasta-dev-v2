@@ -1,3 +1,4 @@
+import { ZoomImage } from './ZoomImage'
 import './photo.css'
 
 export const PHOTO_LAYOUTS = ['normal', 'wide', 'side', 'pair'] as const
@@ -17,9 +18,9 @@ export function Photo({ src, alt = '', caption, layout = 'normal', src2, alt2 = 
   return (
     <figure className={`photo photo--${layout}`}>
       <div className="photo__images">
-        <img src={src} alt={alt} loading="lazy" decoding="async" />
+        <ZoomImage src={src} alt={alt} />
         {layout === 'pair' && src2 ? (
-          <img src={src2} alt={alt2} loading="lazy" decoding="async" />
+          <ZoomImage src={src2} alt={alt2} />
         ) : null}
       </div>
       {caption ? <figcaption>{caption}</figcaption> : null}

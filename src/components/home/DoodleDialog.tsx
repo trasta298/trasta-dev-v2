@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { doodleSticker, type Doodle } from '../../lib/stickers/doodle'
 import type { getDict } from '../../lib/i18n/dict'
-import { NoteDialog } from './NoteDialog'
+import { Dialog } from '../dialog/Dialog'
 
 export function DoodleDialog({
   doodle,
@@ -34,7 +34,7 @@ export function DoodleDialog({
   }
 
   return (
-    <NoteDialog label={dict.doodle.title} closeLabel={dict.close} onClose={onClose}>
+    <Dialog className="note" label={dict.doodle.title} onClose={onClose}>
       <div className="note__doodle">
         <div className="sticker" dangerouslySetInnerHTML={{ __html: doodleSticker(doodle).html }} />
         {failed ? (
@@ -58,6 +58,6 @@ export function DoodleDialog({
           </button>
         </div>
       </div>
-    </NoteDialog>
+    </Dialog>
   )
 }

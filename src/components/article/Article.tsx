@@ -6,6 +6,7 @@ import { LinkCard } from '../embeds/LinkCard'
 import { XPost } from '../embeds/XPost'
 import { Callout } from '../embeds/Callout'
 import { Photo } from '../embeds/Photo'
+import { ZoomImage } from '../embeds/ZoomImage'
 import { useLocale } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
 import './article.css'
@@ -35,7 +36,7 @@ function createHeading(Tag: 'h2' | 'h3') {
 
 export const articleComponents: MDXComponents = {
   pre: (props) => <CodeBlock {...props} />,
-  img: (props) => <img loading="lazy" decoding="async" {...props} />,
+  img: ZoomImage,
   h2: createHeading('h2'),
   h3: createHeading('h3'),
   LinkCard,
