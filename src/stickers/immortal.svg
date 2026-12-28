@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 108">
+  <path class="sticker-line" d="M50 0L96 24V72L50 108L4 72V24Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M50 0L96 24V72L50 108L4 72V24Z" stroke-width="12"/>
+  <path d="M50 0L96 24V72L50 108L4 72V24Z" fill="#b3204f" />
+  <path d="M50 12L84 30L50 48L16 30Z" fill="#ff7ea3" />
+  <path d="M16 30L50 48V94L16 66Z" fill="#e23d72" />
+  <path d="M84 30L50 48V94L84 66Z" fill="#8f143b" />
+  <text x="50" y="64" font-size="15" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >イモータル</text>
+</svg>

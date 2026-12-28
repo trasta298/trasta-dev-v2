@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 78">
+  <path class="sticker-line" d="M66 0C108 0 132 15 132 37C132 62 106 78 66 78C26 78 0 62 0 37C0 15 24 0 66 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M66 0C108 0 132 15 132 37C132 62 106 78 66 78C26 78 0 62 0 37C0 15 24 0 66 0Z" stroke-width="12"/>
+  <path d="M66 0C108 0 132 15 132 37C132 62 106 78 66 78C26 78 0 62 0 37C0 15 24 0 66 0Z" fill="#1f1e1d" />
+  <ellipse cx="66" cy="37" rx="57" ry="29" fill="#34312f"/>
+  <path d="M14 38C14 20 30 13 50 14C70 15 82 24 81 38C80 53 64 60 46 59C28 58 14 52 14 38Z" fill="#6b3416"/>
+  <path d="M20 33C22 22 34 18 49 19C64 20 74 26 74 35C74 45 62 49 47 48C31 47 19 43 20 33Z" fill="#8f4a22"/>
+  <path d="M27 27L58 43M41 21L70 36" stroke="#4a210b" stroke-width="4.500" stroke-linecap="round"/>
+  <path d="M24 44Q44 58 72 46Q70 57 48 58Q29 57 24 44Z" fill="#e8b04a"/>
+  <g fill="#ffcf33">
+  <circle cx="93" cy="21" r="4.500"/>
+  <circle cx="102" cy="23" r="4.500"/>
+  <circle cx="96" cy="29" r="4.500"/>
+  <circle cx="105" cy="31" r="4.500"/>
+  </g>
+  <path d="M90 47V56M98 48V57" stroke="#9ccc65" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#43a047">
+  <circle cx="87" cy="43" r="6"/>
+  <circle cx="95" cy="40" r="7"/>
+  <circle cx="103" cy="44" r="6"/>
+  </g>
+</svg>

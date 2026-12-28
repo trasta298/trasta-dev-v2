@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 100">
+  <path class="sticker-line" d="M55 0L110 42H98V100H12V42H0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M55 0L110 42H98V100H12V42H0Z" stroke-width="12"/>
+  <path d="M55 0L110 42H0Z" fill="#12b795" />
+  <path d="M12 42H98V100H12Z" fill="#c8fff1" />
+  <text x="55" y="77" font-size="15" fill="#111" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >memoru</text>
+</svg>

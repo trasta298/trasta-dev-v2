@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 80">
+  <path class="sticker-line" d="M10 8Q65 -6 120 8Q130 40 120 72Q65 86 10 72Q0 40 10 8Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M10 8Q65 -6 120 8Q130 40 120 72Q65 86 10 72Q0 40 10 8Z" stroke-width="12"/>
+  <path d="M10 8Q65 -6 120 8Q130 40 120 72Q65 86 10 72Q0 40 10 8Z" fill="#b7d7ff" />
+  <text x="38" y="56" font-size="38" fill="#2346c0" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >Z</text>
+  <text x="70" y="54" font-size="32" fill="#2346c0" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >z</text>
+  <text x="96" y="52" font-size="24" fill="#2346c0" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >z</text>
+</svg>

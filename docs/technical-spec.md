@@ -2,120 +2,22 @@
 
 ## 技術スタック
 
-### Core
-
-- Framework: `TanStack Start`
-- UI: `React`
-- Language: `TypeScript`
-- Toolchain: `Vite+`
-- Runtime / Deploy: `Cloudflare Workers`
-- Dev runtime: `Cloudflare Vite Plugin`
-- Package manager: `pnpm`
-
-### Styling
-
-- CSSは最初は素のCSSを基本にします。
-- グローバルなデザイントークンはCSS variablesで管理します。
-- コンポーネント単位の複雑なUIは必要になるまで増やしません。
-
-### Content
-
-- 記事本文は `MDX` を使います。
-- コンテンツの型定義は `content-collections` または同等の型付きcontent loaderで管理します。
-- ブログと作品は別コレクションにします。
-
-### Deploy
-
-- Cloudflare Workersにデプロイします。
-- Cloudflare Vite Pluginを利用し、Workers Runtimeに近い環境で開発・previewします。
-- 静的アセットはWorkersのAssetsとして配信します。
-
-参考:
-
-- https://developers.cloudflare.com/workers/vite-plugin/
-- https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/
-- https://tanstack.com/start/latest/docs/framework/react/guide/server-entry-point
-- https://viteplus.dev/
-
-## 初期化方針
-
-Vite+を使ってTanStack Startプロジェクトを作成します。
-
-```bash
-vp create @tanstack/start
-```
-
-プロジェクト作成後、Cloudflare向け設定を確認します。
-
-```bash
-vp install
-vp dev
-vp check
-vp build
-```
-
-デプロイ系コマンドは `package.json` にまとめます。
-
-```json
-{
-  "scripts": {
-    "dev": "vp dev",
-    "build": "vp build",
-    "check": "vp check",
-    "preview": "vite preview",
-    "deploy": "vp build && wrangler deploy"
-  }
-}
-```
+- TanStack Start (React) / TypeScript / Vite
+- Cloudflare Workers (`@cloudflare/vite-plugin`)。`main` への push で Workers Builds が自動でデプロイします。
+- MDX はビルド時に同梱します。
+- CSS は素の CSS と CSS variables です。
+- シールの物理は Matter.js です。トップなど使うページでだけ読み込みます。
 
 ## ルーティング
 
-TanStack Startのfile-based routingを使います。
-
 ```txt
-/
-/blog
-/blog/$slug
-/about
-/works
-/works/$slug
-/admin/login
-/admin
-/admin/posts/new
-/admin/posts/$slug/edit
+/  /blog  /blog/$slug  /works  /works/$slug  /about
+/en 以下に同じ構成の英語版
+/admin  /admin/$slug          本人だけ
+/admin/api/*                  管理画面の API
+/api/doodles                  全員に見せるらくがき
+/og/*                         共有画像
 ```
-
-`/admin/*` はPhase 2で実装します。MVP時点では404または未公開ルートにします。
-
-## ディレクトリ方針
-
-```txt
-src/
-  routes/
-  components/
-    article/
-    embeds/
-    layout/
-    motion/
-    shared/
-  content/
-    blog/
-    works/
-  lib/
-    content/
-    ogp/
-    seo/
-    share/
-  styles/
-    global.css
-    tokens.css
-    animations.css
-public/
-  images/
-docs/
-```
-
-現在の `images/` 配下の素材は、実装時に `public/images/` へ移動します。
 
 ## Content Model
 
@@ -129,10 +31,9 @@ type BlogPost = {
   publishedAt: string
   updatedAt?: string
   tags: string[]
-  category?: string
-  draft?: boolean
   ogImage?: string
   xEmbeds?: string[]
+  sticker?: string
 }
 ```
 
@@ -149,6 +50,7 @@ type Work = {
   websiteUrl?: string
   image?: string
   featured?: boolean
+  sticker?: string
 }
 ```
 
@@ -157,6 +59,7 @@ type Work = {
 MDXで以下のコンポーネントを使えるようにします。
 
 ```tsx
+<Photo src="/images/blog/a.webp" alt="..." caption="..." layout="wide" />
 <LinkCard href="https://example.com" title="..." description="..." />
 <XPost id="..." />
 <Callout type="note">...</Callout>
@@ -167,7 +70,7 @@ MDXで以下のコンポーネントを使えるようにします。
 - `h2` / `h3` から目次を生成します。
 - headingには自動idを付与します。
 - 外部リンクは安全に新規タブで開きます。
-- 画像にはcaptionを付けられるようにします。
+- 画像の置き方と説明は `Photo` で付けます。
 
 ## Code Block
 
@@ -199,26 +102,16 @@ MDXで以下のコンポーネントを使えるようにします。
 
 ## OGP
 
-記事ごとのOGPを生成します。
-
-### MVP
-
-- frontmatterの `ogImage` があればそれを使います。
-- なければ汎用OGPテンプレートを使います。
-
-### Phase 1.5
-
-- Workers上で動的OGP画像を生成します。
-- `title`、`description`、タグ、`trasta` / `とらすた` 表記を含めます。
-- 画像サイズは `1200x630` にします。
+- frontmatter に `ogImage` があればそれを使い、なければ Workers 上でタイトルから作ります。
+- トップなど記事以外のページは `public/images/og-home.png` を使います。
 
 ## X埋め込み
 
-`XPost` コンポーネントを用意します。
+`XPost` は X 公式の埋め込み (`https://platform.x.com/widgets.js`) で表示します。X が公式の埋め込み以外からの取得を断るため、データを取って自前で描くことはしません。
 
-- 初期表示では軽量なカードを表示します。
-- 必要に応じて公式埋め込みスクリプトを遅延読み込みします。
-- JSが無効でも元URLへのリンクは残します。
+- スクリプトは X のポストがある記事でだけ、近くまでスクロールしたときに読み込みます。
+- 読み込むまでと、広告ブロックなどで読み込めないときは、`text` に書いた本文と元ポストへのリンクを表示します。
+- `dnt` を付け、閲覧の情報を X のおすすめや広告に使わせません。
 
 ## Link Card
 
@@ -234,64 +127,41 @@ MVPではメタデータ手入力を基本にします。
 />
 ```
 
-自動OGP取得はPhase 2で検討します。
 
-## Admin Phase 2
+## 管理画面
 
-adminはMVP後に追加します。
+### 仕組み
 
-### 認証
+- `/admin` 以下は Cloudflare Access で保護します。`workers.dev` など Access を通らない URL からも届くため、Worker 側でも `Cf-Access-Jwt-Assertion` の署名を毎回確かめます (`src/lib/admin/auth.ts`)。設定がなければ全員を断ります。
+- 「公開する」は、記事と写真を 1 コミットにまとめて GitHub の `main` に積みます。デプロイは通常の push と同じ流れです。
+- 編集を始めたあとに `main` の記事が変わっていたら、上書きせずに止めます。
+- このリポジトリは公開なので、下書きと公開前の写真は Git ではなく KV (`SITE_KV`) に置きます。
+- 本文は段落などのかたまりに分けて編集し、触っていないかたまりは元の文字列のまま書き戻します (`src/lib/admin/document.ts`)。
+- 公開の前に全文を MDX としてコンパイルし、壊れていたら止めます。
 
-候補:
+開発サーバー (`pnpm dev`) には Access がないので素通しになります。下書きは手元の KV に入りますが、`GITHUB_TOKEN` を設定した状態で「公開する」を押すと本物の `main` に積まれます。
 
-- Cloudflare Access
-- Better Auth
-- 独自セッション + D1
+### 初回の設定
 
-最初はCloudflare Accessを第一候補にします。個人サイトのadmin用途として管理範囲が小さく、Workersとの相性が良いためです。
+1. [Cloudflare Zero Trust](https://one.dash.cloudflare.com/) の Access で Self-hosted アプリケーションを作ります。対象は `trasta.dev/admin`、許可するのは自分のメールアドレスだけにします。
+2. GitHub で fine-grained personal access token を作ります。対象はこのリポジトリだけ、権限は Contents の Read and write だけにします。
+3. Workers の `trasta-dev` → Settings → Variables and Secrets に、次の 3 つを Secret として登録します。
 
-### 保存先
+| 名前 | 値 |
+| --- | --- |
+| `ACCESS_TEAM_DOMAIN` | `https://<チーム名>.cloudflareaccess.com` (末尾の `/` なし) |
+| `ACCESS_AUD` | Access アプリケーションの Application Audience (AUD) Tag |
+| `GITHUB_TOKEN` | 2 で作ったトークン |
 
-候補:
-
-- GitHub連携でMDXをコミット
-- D1に記事を保存
-- R2にMDX/画像を保存
-
-第一候補はGitHub連携です。公開コンテンツをGitで管理でき、既存のMarkdown運用と相性が良いためです。
-
-### 編集UI
-
-- スマホでも使える2ペイン未満の編集画面にします。
-- デスクトップでは本文とプレビューを横並びにします。
-- モバイルでは編集/プレビューをタブ切り替えにします。
-- frontmatterはフォームで編集します。
-- 本文はMarkdownテキストエリアを基本にします。
+KV は最初のデプロイで自動で作られます。設定する前でも公開ページは動き、`/admin` は 403 を返します。
 
 ## Testing
 
-### Unit
+`pnpm test` で次を確かめます。
 
-- frontmatter validation
-- slug generation
-- OGP metadata generation
-- table of contents generation
-
-### Component
-
-- CodeBlock copy button
-- Share buttons
-- LinkCard fallback
-- XPost fallback
-- Theme toggle
-
-### E2E
-
-- トップからブログ詳細へ遷移できる
-- 記事ページの目次リンクが動く
-- コードコピーが動く
-- ライト/ダークで主要テキストが読める
-- モバイル幅でヘッダー・記事・コードブロックが崩れない
+- 目次・frontmatter・メタデータ・サイトマップ・日付
+- 編集画面: 全記事が無編集なら 1 文字も変わらず書き戻ること、Access の署名、公開時の競合、API の入力検証
+- らくがき: 保存先から読んだ値の検証
 
 ## Accessibility
 

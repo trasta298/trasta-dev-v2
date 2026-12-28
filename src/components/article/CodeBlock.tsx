@@ -47,14 +47,9 @@ export function CodeBlock(props: PreProps) {
       <div className="code-block__bar">
         <span className="code-block__meta">
           {filename ? (
-            <span className="code-block__filename">
-              <span className="code-block__icon" aria-hidden>
-                ▸
-              </span>
-              {filename}
-            </span>
+            <span className="code-block__filename">{filename}</span>
           ) : null}
-          {lang ? <span className="code-block__lang">{lang}</span> : null}
+          {lang ? <span>{lang}</span> : null}
         </span>
         <button
           type="button"
@@ -69,7 +64,7 @@ export function CodeBlock(props: PreProps) {
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="code-block__sr"
+          className="visually-hidden"
         >
           {copied ? dict.code.copied : ''}
         </span>

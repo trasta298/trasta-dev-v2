@@ -15,15 +15,9 @@ export const Route = createFileRoute('/')({
   component: HomeRoute,
   loader: () => ({
     posts: getAllPosts(LOCALE)
-      .slice(0, 3)
-      .map((p) => ({
-        slug: p.slug,
-        frontmatter: p.frontmatter,
-        readingMinutes: p.readingMinutes,
-      })),
-    works: getAllWorks(LOCALE)
-      .slice(0, 3)
-      .map((w) => ({ slug: w.slug, frontmatter: w.frontmatter })),
+      .slice(0, 2)
+      .map((p) => ({ slug: p.slug, frontmatter: p.frontmatter })),
+    works: getAllWorks(LOCALE).map((w) => ({ slug: w.slug, frontmatter: w.frontmatter })),
   }),
 })
 

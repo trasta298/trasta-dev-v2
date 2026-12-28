@@ -6,6 +6,7 @@ declare namespace Cloudflare {
 		mainModule: typeof import("./src/server");
 	}
 	interface Env {
+		SITE_KV: KVNamespace;
 		ASSETS: Fetcher;
 	}
 }

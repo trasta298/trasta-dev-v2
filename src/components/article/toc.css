@@ -1,50 +1,27 @@
 .toc {
-  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
 .toc__toggle {
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--card);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.toc__label {
-  font-weight: 700;
 }
 
 .toc__list {
+  display: grid;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  font-size: 0.86rem;
-  border-left: 1px solid var(--line);
-  padding-left: 0.9rem;
 }
 
 .toc__list li[data-depth="3"] {
-  padding-left: 0.85rem;
-  font-size: 0.82rem;
+  padding-left: 1rem;
 }
 
 .toc__list a {
-  background-image: none;
-  color: var(--muted);
   display: inline-block;
-  line-height: 1.55;
-  padding: 0.1rem 0;
-  transition: color 200ms ease, transform 200ms var(--ease-out);
+  color: var(--ink-mute);
 }
 
 .toc__list a:hover {
@@ -53,61 +30,56 @@
 
 .toc__list li[data-active="true"] > a {
   color: var(--ink);
-  font-weight: 600;
-  position: relative;
+  font-weight: 700;
+  text-decoration: underline 3px var(--red);
 }
 
-.toc__list li[data-active="true"] > a::before {
-  content: "";
-  position: absolute;
-  left: -0.93rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 14px;
-  background: var(--warm-orange);
-  border-radius: 2px;
-}
-
-@media (max-width: 1100px) {
+@media (max-width: 1099px) {
   .toc {
-    margin-bottom: 1.6rem;
+    margin-bottom: 2.2rem;
+    border: var(--rule);
+    border-radius: var(--wobble);
+    font-size: 0.94rem;
   }
+
   .toc__toggle {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1.1rem;
+    font-family: var(--font-hand);
+    font-size: 1.05rem;
   }
-  .toc__toggle[aria-expanded="true"] {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-    border-bottom-color: var(--line-soft);
-  }
+
   .toc__panel {
     display: grid;
     grid-template-rows: 0fr;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-top: 0;
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-    border-color: transparent;
-    transition:
-      grid-template-rows 280ms var(--ease-soft),
-      border-color 200ms ease;
+    visibility: hidden;
+    transition: grid-template-rows 280ms var(--ease-soft), visibility 280ms;
   }
+
   .toc__panel[data-open="true"] {
     grid-template-rows: 1fr;
-    border-color: var(--line);
+    visibility: visible;
   }
-  .toc__panel > .toc__list {
-    overflow: hidden;
+
+  .toc__list {
     min-height: 0;
-    border-left: none;
-    padding: 0 0.95rem;
-    transition: padding 280ms var(--ease-soft);
+    padding-inline: 1.1rem;
+    overflow: hidden;
   }
-  .toc__panel[data-open="true"] > .toc__list {
-    padding: 0.7rem 0.95rem 0.85rem;
+
+  .toc__list li:first-child {
+    padding-top: 0.2rem;
   }
-  .toc__list li[data-active="true"] > a::before {
-    display: none;
+
+  .toc__list li:last-child {
+    padding-bottom: 1rem;
+  }
+
+  .toc__list a {
+    padding-block: 0.25rem;
   }
 }

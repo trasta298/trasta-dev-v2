@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <path class="sticker-line" d="M14 0H86Q100 0 100 14V46Q100 60 86 60H14Q0 60 0 46V14Q0 0 14 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M14 0H86Q100 0 100 14V46Q100 60 86 60H14Q0 60 0 46V14Q0 0 14 0Z" stroke-width="12"/>
+  <path d="M14 0H86Q100 0 100 14V46Q100 60 86 60H14Q0 60 0 46V14Q0 0 14 0Z" fill="#111" />
+  <text x="50" y="46" font-size="44" fill="#7dff6a" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >GG</text>
+</svg>

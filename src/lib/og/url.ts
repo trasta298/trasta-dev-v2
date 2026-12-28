@@ -9,6 +9,5 @@ export function dynamicOgImage(
   return `/og${localeSegment}/${kind}/${encodeURIComponent(slug)}.png`
 }
 
-export function homeOgImage(locale: Locale): string {
-  return locale === 'en' ? '/og/en/home.png' : '/og/home.png'
-}
+/** トップの画面を撮った静止画。落ちるシールを大きく変えたら撮り直す */
+export const HOME_OG_IMAGE = '/images/og-home.png'

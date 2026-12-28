@@ -16,7 +16,13 @@
 	"upload_source_maps": true,
 	"assets": {
 		"binding": "ASSETS"
-	}
+	},
+	// 下書き・アップロード中の写真・公開したシール。id を書かないと初回デプロイ時に自動で作られる
+	"kv_namespaces": [
+		{
+			"binding": "SITE_KV"
+		}
+	]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 84">
+  <path class="sticker-line" d="M4 26Q2 18 10 16L62 4Q70 2 72 10L75 22L78 10Q80 2 88 4L140 16Q148 18 146 26L134 74Q132 82 124 80L84 70Q76 68 75 60Q74 68 66 70L26 80Q18 82 16 74Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M4 26Q2 18 10 16L62 4Q70 2 72 10L75 22L78 10Q80 2 88 4L140 16Q148 18 146 26L134 74Q132 82 124 80L84 70Q76 68 75 60Q74 68 66 70L26 80Q18 82 16 74Z" stroke-width="12"/>
+  <path d="M4 26Q2 18 10 16L62 4Q70 2 72 10L75 22L78 10Q80 2 88 4L140 16Q148 18 146 26L134 74Q132 82 124 80L84 70Q76 68 75 60Q74 68 66 70L26 80Q18 82 16 74Z" fill="#41454f" />
+  <g transform="translate(12 26) rotate(-13)">
+  <rect x="0" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="14" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="28" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="42" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="0" y="14" width="11" height="11" rx="2.500" fill="#ff7a2f"/>
+  <rect x="14" y="14" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="28" y="14" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="42" y="14" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="0" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="14" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="28" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="42" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  </g>
+  <g transform="translate(84 14) rotate(13)">
+  <rect x="0" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="14" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="28" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="42" y="0" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="0" y="14" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="14" y="14" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="28" y="14" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="42" y="14" width="11" height="11" rx="2.500" fill="#ff7a2f"/>
+  <rect x="0" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="14" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="28" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  <rect x="42" y="28" width="11" height="11" rx="2.500" fill="#fff"/>
+  </g>
+</svg>

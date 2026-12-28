@@ -79,13 +79,3 @@ export function getPostBySlug(
 ): BlogEntry | undefined {
   return entriesByLocale[locale].find((entry) => entry.slug === slug)
 }
-
-export function getAllTags(locale: Locale = 'ja'): ReadonlyArray<string> {
-  const counts = new Map<string, number>()
-  for (const entry of entriesByLocale[locale]) {
-    for (const tag of entry.frontmatter.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1)
-  }
-  return [...counts.keys()].sort(
-    (a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b),
-  )
-}

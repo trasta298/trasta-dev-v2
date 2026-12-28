@@ -1,0 +1,168 @@
+.board {
+  position: relative;
+  height: calc(100svh - 64px);
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.board__tools {
+  position: absolute;
+  top: 0.9rem;
+  left: var(--gutter);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pens {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pens__pen {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--paper);
+  transition: transform 200ms var(--ease-spring), box-shadow 200ms ease;
+}
+
+/* 見た目は小さく、押せる範囲は広く */
+.pens__pen::after {
+  content: "";
+  position: absolute;
+  inset: -7px -5px;
+}
+
+.pens__pen[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px var(--ink);
+  transform: translateY(-3px);
+}
+
+.board__shake {
+  min-height: 38px;
+  padding: 0.1rem 0.8rem;
+  font-size: 0.98rem;
+}
+
+.board__speech {
+  position: absolute;
+  z-index: 55;
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border: var(--rule);
+  border-radius: 18px 14px 20px 13px;
+  background: var(--paper);
+  font-family: var(--font-hand);
+  line-height: 1.45;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: speech-in 300ms var(--ease-spring);
+}
+
+@keyframes speech-in {
+  from {
+    transform: translate(-50%, -70%) scale(0.5);
+  }
+}
+
+@media (max-width: 640px) {
+  .board {
+    min-height: 540px;
+  }
+
+  .board__tools {
+    top: 3.9rem;
+    gap: 0.9rem;
+  }
+}
+
+/* シールを押したときの紹介 */
+.note {
+  width: min(460px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 18px 12px 20px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+  animation: note-in 420ms var(--ease-spring);
+}
+
+.note::backdrop {
+  background: var(--backdrop);
+}
+
+@keyframes note-in {
+  from {
+    transform: scale(0.5) rotate(-8deg);
+  }
+}
+
+.note__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.note__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.note__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.note__body {
+  padding: 1.1rem 1.4rem 1.5rem;
+}
+
+.note__body h2 {
+  font-size: 1.9rem;
+}
+
+.note__body p {
+  margin: 0.3rem 0 1.1rem;
+}
+
+.note__doodle {
+  display: grid;
+  justify-items: center;
+  gap: 2.4rem;
+  padding: 4rem 1.5rem 1.7rem;
+}
+
+.note__doodle .sticker {
+  width: 180px;
+}
+
+.note__doodle .sticker > svg {
+  max-height: 170px;
+}
+
+.note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.note__error {
+  margin: 0;
+  color: var(--red-text);
+}

@@ -1,125 +1,56 @@
 .x-post-embed {
-  margin: 1.6rem 0;
-  display: flex;
-  justify-content: center;
+  position: relative;
 }
 
-.x-post-embed .react-tweet-theme {
-  --tweet-container-margin: 0;
-  --tweet-font-family: var(--font-sans);
-
-  /* mention/hashtag/follow link などは X 純正の twitter blue */
-  --tweet-color-blue-primary: rgb(29, 155, 240);
-  --tweet-color-blue-primary-hover: rgb(26, 140, 216);
-  --tweet-color-blue-secondary: rgb(0, 111, 214);
-  --tweet-color-blue-secondary-hover: rgba(0, 111, 214, 0.1);
-
-  --tweet-color-red-primary: rgb(249, 24, 128);
-  --tweet-color-red-primary-hover: rgba(249, 24, 128, 0.1);
-
-  /* カード塗り・枠・skeleton は X 実物の light を踏襲。dark は下で上書き */
-  --tweet-bg-color: #ffffff;
-  --tweet-bg-color-hover: rgb(247, 249, 249);
-  --tweet-quoted-bg-color-hover: rgba(0, 0, 0, 0.03);
-  --tweet-border: 1px solid rgb(207, 217, 222);
-  --tweet-skeleton-gradient: linear-gradient(
-    270deg,
-    #fafafa,
-    #eaeaea,
-    #eaeaea,
-    #fafafa
-  );
-
-  --tweet-font-color: var(--ink);
-  --tweet-font-color-secondary: var(--muted);
-  --tweet-border-radius: var(--radius-md);
-  --tweet-actions-font-weight: 600;
-  --tweet-replies-font-weight: 500;
-  width: min(100%, 560px);
-  margin: 0 !important;
+/* X の埋め込みは上下に自前の余白を持つので、記事の間隔と二重にしない */
+.x-post-embed .twitter-tweet {
+  margin-block: 0 !important;
 }
 
-/* X 実物の dark (twitter dim) に合わせる */
-:root[data-theme="dark"] .x-post-embed .react-tweet-theme,
-:root.dark .x-post-embed .react-tweet-theme {
-  --tweet-color-blue-secondary: rgb(107, 201, 251);
-  --tweet-color-blue-secondary-hover: rgba(107, 201, 251, 0.1);
-  --tweet-bg-color: rgb(21, 32, 43);
-  --tweet-bg-color-hover: rgb(30, 39, 50);
-  --tweet-quoted-bg-color-hover: rgba(255, 255, 255, 0.03);
-  --tweet-border: 1px solid rgb(66, 83, 100);
-  --tweet-skeleton-gradient: linear-gradient(
-    270deg,
-    #15202b,
-    rgb(30, 39, 50),
-    rgb(30, 39, 50),
-    rgb(21, 32, 43)
-  );
+/* ページとの color-scheme が食い違うと、ブラウザが iframe の四隅を白く塗る */
+.x-post-embed iframe {
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light)
-    .x-post-embed
-    .react-tweet-theme {
-    --tweet-color-blue-secondary: rgb(107, 201, 251);
-    --tweet-color-blue-secondary-hover: rgba(107, 201, 251, 0.1);
-    --tweet-bg-color: rgb(21, 32, 43);
-    --tweet-bg-color-hover: rgb(30, 39, 50);
-    --tweet-quoted-bg-color-hover: rgba(255, 255, 255, 0.03);
-    --tweet-border: 1px solid rgb(66, 83, 100);
-    --tweet-skeleton-gradient: linear-gradient(
-      270deg,
-      #15202b,
-      rgb(30, 39, 50),
-      rgb(30, 39, 50),
-      rgb(21, 32, 43)
-    );
-  }
+/* 高さを測れるように、隠すが描画はさせる */
+.x-post-embed__pending {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
 }
 
 .x-post-embed__fallback {
   display: block;
-  width: min(100%, 560px);
-  padding: 1rem 1.1rem 0.9rem;
+  max-width: 550px;
+  margin-inline: auto;
+  padding: 0.9rem 1.1rem 1.1rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  color: var(--ink);
-  background-image: none !important;
+  border-radius: 12px;
   text-decoration: none;
-  transition:
-    border-color 320ms var(--ease-soft),
-    transform 360ms var(--ease-soft),
-    background 320ms var(--ease-soft);
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .x-post-embed__fallback:hover {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-  background: var(--card-hover);
+  border-color: var(--hover-line);
+  background: var(--hover-bg);
 }
 
 .x-post-embed__head {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  margin-bottom: 0.5rem;
+  justify-content: space-between;
+  color: var(--ink-mute);
+  font-size: 0.95rem;
 }
 
-.x-post-embed__icon {
-  width: 14px;
-  height: 14px;
+.x-post-embed__head svg {
+  margin-left: auto;
   color: var(--ink);
-  flex-shrink: 0;
 }
 
-.x-post-embed__cta {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--accent-strong);
-  letter-spacing: 0.04em;
+.x-post-embed__text {
+  display: block;
+  margin: 0.3rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
 }

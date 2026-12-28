@@ -1,9 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import { Article } from '../article/Article'
+import { EditLink } from '../article/EditLink'
+import { PostEnd } from '../article/PostEnd'
 import { ShareButtons } from '../article/ShareButtons'
 import { Toc } from '../article/Toc'
 import { Callout } from '../embeds/Callout'
-import { Sparkle } from '../motion/Sparkle'
 import type { Locale } from '../../lib/i18n/locale'
 import { localizePath } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
@@ -31,53 +32,24 @@ export function BlogPostPage({
   const post = getPostBySlug(slug, locale)
   if (!post) return null
   const Component = post.Component
-  const blogIndex = localizePath('/blog', locale)
-  const postPath = localizePath(`/blog/${slug}`, locale)
 
   return (
-    <article className="post-page page-wrap">
-      <div className="post-page__back">
-        <Link to={blogIndex} className="bare">
-          {dict.blog.backToAll}
-        </Link>
-      </div>
-
+    <article className="post-page plain-paper page-wrap">
       <header className="post-page__head">
+        <h1 className="post-page__title">{frontmatter.title}</h1>
         <p className="post-page__meta">
           <time dateTime={frontmatter.publishedAt}>
             {formatDate(frontmatter.publishedAt, locale)}
           </time>
           {frontmatter.updatedAt ? (
-            <span className="muted">
-              {' '}· {dict.blog.updatedPrefix}{' '}
-              {formatDate(frontmatter.updatedAt, locale)}
-            </span>
+            <span>{dict.blog.updated(formatDate(frontmatter.updatedAt, locale))}</span>
           ) : null}
-          <span className="muted"> · {dict.blog.minSuffix(readingMinutes)}</span>
+          <span>{dict.blog.minutes(readingMinutes)}</span>
         </p>
-        <h1 className="post-page__title">
-          <span className="post-page__title-text">{frontmatter.title}</span>
-          <Sparkle
-            color="yellow"
-            size={18}
-            top="-10px"
-            right="-22px"
-            delay={400}
-            variant="bob-soft"
-          />
-        </h1>
-        <p className="post-page__desc">{frontmatter.description}</p>
-        <div className="post-page__tags">
-          {frontmatter.tags.map((tag, i) => (
-            <span key={tag} className="tag" data-color={accentForIndex(i)}>
-              {tag}
-            </span>
-          ))}
-        </div>
       </header>
 
       <div className="post-page__layout">
-        <aside className="post-page__sidebar">
+        <aside className="post-page__toc">
           <Toc items={toc} label={dict.toc.label} />
         </aside>
         <div className="post-page__content">
@@ -94,23 +66,19 @@ export function BlogPostPage({
             ) : null}
             <Component />
           </Article>
-          <hr />
-          <ShareButtons
-            title={frontmatter.title}
-            url={postPath}
-            label={dict.share.label}
-            copy={dict.share.copy}
-            copied={dict.share.copied}
-            copiedSr={dict.share.copiedSr}
-            share={dict.share.share}
-            xAria={dict.share.xAria}
-          />
+          <div className="post-page__foot">
+            <PostEnd key={slug} sticker={frontmatter.sticker} />
+            <div className="post-page__actions">
+              <ShareButtons
+                title={frontmatter.title}
+                path={localizePath(`/blog/${slug}`, locale)}
+                dict={dict.share}
+              />
+              {locale === 'ja' ? <EditLink slug={slug} label={dict.blog.edit} /> : null}
+            </div>
+          </div>
         </div>
       </div>
     </article>
   )
-}
-
-function accentForIndex(i: number): 'yellow' | 'mint' | 'pink' | 'lavender' {
-  return (['yellow', 'mint', 'pink', 'lavender'] as const)[i % 4]
 }

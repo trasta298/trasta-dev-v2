@@ -4,12 +4,13 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
 import { NotFound } from '../components/layout/NotFound'
+import { HOME_OG_IMAGE } from '../lib/og/url'
 import { SITE, siteCopy } from '../lib/seo/site'
 import { useLocale } from '../lib/i18n/locale'
 import globalCss from '../styles/global.css?url'
 import fontsCss from '../styles/fonts.css?url'
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=window.localStorage.getItem('theme');var explicit=(s==='light'||s==='dark');var p=window.matchMedia('(prefers-color-scheme: dark)').matches;var r=explicit?s:(p?'dark':'light');var e=document.documentElement;e.classList.remove('light','dark');e.classList.add(r);if(explicit){e.setAttribute('data-theme',r)}else{e.removeAttribute('data-theme')}e.style.colorScheme=r;}catch(e){}})();`
+const THEME_INIT_SCRIPT = `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})();`
 
 const GA_MEASUREMENT_ID = 'G-60PX17XX9G'
 const GA_INIT_SCRIPT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`
@@ -23,7 +24,7 @@ export const Route = createRootRoute({
       { property: 'og:site_name', content: SITE.name },
       {
         property: 'og:image',
-        content: new URL('/og/home.png', SITE.url).toString(),
+        content: new URL(HOME_OG_IMAGE, SITE.url).toString(),
       },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -48,12 +49,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <meta
           name="theme-color"
           media="(prefers-color-scheme: light)"
-          content="#fffefd"
+          content="#ffffff"
         />
         <meta
           name="theme-color"
           media="(prefers-color-scheme: dark)"
-          content="#181512"
+          content="#0f1116"
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {import.meta.env.PROD ? (

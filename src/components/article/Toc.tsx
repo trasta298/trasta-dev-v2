@@ -5,10 +5,10 @@ import './toc.css'
 
 export function Toc({
   items,
-  label = '目次',
+  label,
 }: {
   items: ReadonlyArray<TocItem>
-  label?: string
+  label: string
 }) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null)
   const [open, setOpen] = useState(false)
@@ -62,7 +62,7 @@ export function Toc({
   if (items.length === 0) return null
 
   return (
-    <aside className="toc">
+    <nav className="toc" aria-label={label}>
       <button
         type="button"
         className="toc__toggle"
@@ -97,6 +97,6 @@ export function Toc({
           ))}
         </ol>
       </div>
-    </aside>
+    </nav>
   )
 }

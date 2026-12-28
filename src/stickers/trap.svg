@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 46">
+  <path class="sticker-line" d="M8 0H142Q150 0 150 8V38Q150 46 142 46H8Q0 46 0 38V8Q0 0 8 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M8 0H142Q150 0 150 8V38Q150 46 142 46H8Q0 46 0 38V8Q0 0 8 0Z" stroke-width="12"/>
+  <path d="M8 0H142Q150 0 150 8V38Q150 46 142 46H8Q0 46 0 38V8Q0 0 8 0Z" fill="#1257b0" />
+  <text x="75" y="31" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >traP 元代表</text>
+</svg>

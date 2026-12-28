@@ -1,10 +1,9 @@
-import { Link } from '@tanstack/react-router'
 import { Article } from '../article/Article'
 import type { Locale } from '../../lib/i18n/locale'
-import { localizePath } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
 import { getWorkBySlug } from '../../lib/content/works'
 import type { WorkFrontmatter } from '../../lib/content/types'
+import { Sticker } from '../stickers/Sticker'
 
 export type WorkDetailPageProps = {
   locale: Locale
@@ -12,54 +11,54 @@ export type WorkDetailPageProps = {
   frontmatter: WorkFrontmatter
 }
 
-export function WorkDetailPage({
-  locale,
-  slug,
-  frontmatter,
-}: WorkDetailPageProps) {
+export function WorkDetailPage({ locale, slug, frontmatter }: WorkDetailPageProps) {
   const dict = getDict(locale)
   const work = getWorkBySlug(slug, locale)
   if (!work) return null
   const Component = work.Component
-  const worksIndex = localizePath('/works', locale)
 
   return (
-    <article className="page-wrap work-page">
-      <div className="work-page__back">
-        <Link to={worksIndex} className="bare">
-          {dict.works.backToAll}
-        </Link>
-      </div>
-
+    <article className="page-wrap plain-paper work-page">
       <header className="work-page__head">
-        <p className="kicker">{dict.works.workKicker}</p>
         <h1 className="work-page__title">{frontmatter.title}</h1>
+        {frontmatter.sticker ? <Sticker name={frontmatter.sticker} width={120} /> : null}
         <p className="work-page__desc">{frontmatter.description}</p>
-        <div className="work-page__meta">
-          {frontmatter.tags.map((tag, i) => (
-            <span key={tag} className="tag" data-color={accentForIndex(i)}>
-              {tag}
-            </span>
+        <ul className="work-page__tags">
+          {frontmatter.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
           ))}
-        </div>
+        </ul>
         <div className="work-page__links">
           {frontmatter.websiteUrl ? (
-            <a className="bare work-page__link" href={frontmatter.websiteUrl} target="_blank" rel="noopener noreferrer">
-              {dict.works.siteLink}
+            <a
+              className="scribble scribble--strong"
+              href={frontmatter.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {dict.works.site}
             </a>
           ) : null}
           {frontmatter.repositoryUrl ? (
-            <a className="bare work-page__link" href={frontmatter.repositoryUrl} target="_blank" rel="noopener noreferrer">
-              {dict.works.repoLink}
+            <a
+              className="scribble"
+              href={frontmatter.repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {dict.works.source}
             </a>
           ) : null}
         </div>
       </header>
 
       {frontmatter.image ? (
-        <figure className="work-page__hero">
-          <img src={frontmatter.image} alt={frontmatter.title} fetchPriority="high" />
-        </figure>
+        <img
+          className="work-page__image"
+          src={frontmatter.image}
+          alt={frontmatter.title}
+          fetchPriority="high"
+        />
       ) : null}
 
       <Article>
@@ -67,8 +66,4 @@ export function WorkDetailPage({
       </Article>
     </article>
   )
-}
-
-function accentForIndex(i: number): 'yellow' | 'mint' | 'pink' | 'lavender' {
-  return (['yellow', 'mint', 'pink', 'lavender'] as const)[i % 4]
 }

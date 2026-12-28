@@ -5,9 +5,9 @@ import { CodeBlock } from './CodeBlock'
 import { LinkCard } from '../embeds/LinkCard'
 import { XPost } from '../embeds/XPost'
 import { Callout } from '../embeds/Callout'
+import { Photo } from '../embeds/Photo'
 import { useLocale } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
-import 'react-tweet/theme.css'
 import './article.css'
 
 function createHeading(Tag: 'h2' | 'h3') {
@@ -33,7 +33,7 @@ function createHeading(Tag: 'h2' | 'h3') {
   }
 }
 
-const components: MDXComponents = {
+export const articleComponents: MDXComponents = {
   pre: (props) => <CodeBlock {...props} />,
   img: (props) => <img loading="lazy" decoding="async" {...props} />,
   h2: createHeading('h2'),
@@ -41,12 +41,13 @@ const components: MDXComponents = {
   LinkCard,
   XPost,
   Callout,
+  Photo,
 }
 
 export function Article({ children }: { children: ReactNode }) {
   return (
     <div className="article-prose">
-      <MDXProvider components={components}>{children}</MDXProvider>
+      <MDXProvider components={articleComponents}>{children}</MDXProvider>
     </div>
   )
 }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88">
+  <path class="sticker-line" d="M8 0H112Q120 0 120 8V80Q120 88 112 88H8Q0 88 0 80V8Q0 0 8 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M8 0H112Q120 0 120 8V80Q120 88 112 88H8Q0 88 0 80V8Q0 0 8 0Z" stroke-width="12"/>
+  <path d="M8 0H112Q120 0 120 8V80Q120 88 112 88H8Q0 88 0 80V8Q0 0 8 0Z" fill="#1f9d55" />
+  <rect x="16" y="14" width="88" height="54" rx="6" fill="#10241a"/>
+  <path d="M42 34V42M78 34V42M52 50Q60 58 68 50" fill="none" stroke="#7dffb0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="33" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="44" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="55" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="66" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="77" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="88" cy="78" r="3" fill="#ffd12e"/>
+  <circle cx="99" cy="78" r="3" fill="#ffd12e"/>
+</svg>

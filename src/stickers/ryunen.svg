@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 46">
+  <path class="sticker-line" d="M23 0H147Q170 0 170 23V23Q170 46 147 46H23Q0 46 0 23V23Q0 0 23 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M23 0H147Q170 0 170 23V23Q170 46 147 46H23Q0 46 0 23V23Q0 0 23 0Z" stroke-width="12"/>
+  <path d="M23 0H147Q170 0 170 23V23Q170 46 147 46H23Q0 46 0 23V23Q0 0 23 0Z" fill="#8b5cf6" />
+  <text x="85" y="31" font-size="21" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >浪人 → 留年</text>
+</svg>

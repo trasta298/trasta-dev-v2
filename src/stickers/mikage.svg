@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 104">
+  <path class="sticker-line" d="M50 0L98 26V78L50 104L2 78V26Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M50 0L98 26V78L50 104L2 78V26Z" stroke-width="12"/>
+  <path d="M50 0L98 26L50 52L2 26Z" fill="#9cc4ff" />
+  <path d="M2 26L50 52V104L2 78Z" fill="#2b6cff" />
+  <path d="M98 26L50 52V104L98 78Z" fill="#1746c4" />
+  <text x="50" y="58" font-size="19" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >Mikage</text>
+</svg>

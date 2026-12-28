@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 118">
+  <path class="sticker-line" d="M46 0H62V14C88 16 104 30 106 48H112V62L104 118H4L-4 62V48H2C4 30 20 16 46 14Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M46 0H62V14C88 16 104 30 106 48H112V62L104 118H4L-4 62V48H2C4 30 20 16 46 14Z" stroke-width="12"/>
+  <path d="M-4 62H112L104 118H4Z" fill="#dff3ff" />
+  <path d="M46 0H62V14C88 16 104 30 106 48H112V62H-4V48H2C4 30 20 16 46 14Z" fill="#aab2c0" />
+  <path d="M-4 48H112V62H-4Z" fill="#7d8696" />
+  <path d="M10 74V86M32 74V90M54 74V86M76 74V90M98 74V86M20 98V110M43 100V110M65 100V110M87 98V110" fill="none" stroke="#2b9cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

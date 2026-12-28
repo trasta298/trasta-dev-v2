@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <path class="sticker-line" d="M48 0A48 48 0 1 1 47.9 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M48 0A48 48 0 1 1 47.9 0Z" stroke-width="12"/>
+  <path d="M48 0A48 48 0 1 1 47.9 0Z" fill="#ffd400" />
+  <path d="M16 14Q34 48 16 82M80 14Q62 48 80 82" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 26L29 23M24 40L33 40M24 56L33 56M20 70L29 73M76 26L67 23M72 40L63 40M72 56L63 56M76 70L67 73" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="60" font-size="30" fill="#111" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >虎</text>
+</svg>

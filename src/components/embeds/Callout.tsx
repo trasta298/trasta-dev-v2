@@ -19,7 +19,6 @@ export function Callout({ type = 'note', title, children }: CalloutProps) {
   const meta = META[type]
   return (
     <aside className={`callout callout--${type}`}>
-      <span className="callout__sticker" aria-hidden />
       <p className="callout__label">{title ?? meta.label}</p>
       <div className="callout__body">{children}</div>
     </aside>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 96">
+  <path class="sticker-line" d="M12 0H158Q170 0 170 12V84Q170 96 158 96H12Q0 96 0 84V12Q0 0 12 0Z" style="--edge:14px"/>
+  <path class="sticker-edge sticker-shape" d="M12 0H158Q170 0 170 12V84Q170 96 158 96H12Q0 96 0 84V12Q0 0 12 0Z" stroke-width="14"/>
+  <path d="M12 0H158Q170 0 170 12V84Q170 96 158 96H12Q0 96 0 84V12Q0 0 12 0Z" fill="#17181c" />
+  <path d="M26 16V80M26 34L44 46V70M44 50L62 62V76" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="26" cy="18" r="6" fill="#ff5d8f"/>
+  <circle cx="26" cy="48" r="6" fill="#ff5d8f"/>
+  <circle cx="26" cy="78" r="6" fill="#ff5d8f"/>
+  <circle cx="44" cy="48" r="6" fill="#37d67a"/>
+  <circle cx="44" cy="70" r="6" fill="#37d67a"/>
+  <circle cx="62" cy="66" r="6" fill="#4aa8ff"/>
+  <text x="116" y="58" font-size="28" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >keifu</text>
+</svg>

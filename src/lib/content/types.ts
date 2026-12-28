@@ -13,6 +13,8 @@ export type BlogFrontmatter = {
   xEmbeds?: ReadonlyArray<string>
   externalUrl?: string
   externalSite?: string
+  /** 一覧に出すシール。src/stickers/ のファイル名 */
+  sticker?: string
 }
 
 export type WorkFrontmatter = {
@@ -24,6 +26,8 @@ export type WorkFrontmatter = {
   websiteUrl?: string
   image?: string
   featured?: boolean
+  /** 一覧とトップに出すシール。src/stickers/ のファイル名 */
+  sticker?: string
 }
 
 export type BlogEntry = {

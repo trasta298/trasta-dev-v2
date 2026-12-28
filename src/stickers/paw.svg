@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 94">
+  <path class="sticker-line" d="M50 46C74 46 90 90 66 92C54 92 46 92 34 92C10 90 26 46 50 46ZM16 30a12 12 0 1 1 -.1 0ZM37 8a12 12 0 1 1 -.1 0ZM63 8a12 12 0 1 1 -.1 0ZM84 30a12 12 0 1 1 -.1 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M50 46C74 46 90 90 66 92C54 92 46 92 34 92C10 90 26 46 50 46ZM16 30a12 12 0 1 1 -.1 0ZM37 8a12 12 0 1 1 -.1 0ZM63 8a12 12 0 1 1 -.1 0ZM84 30a12 12 0 1 1 -.1 0Z" stroke-width="12"/>
+  <path d="M50 46C74 46 90 90 66 92C54 92 46 92 34 92C10 90 26 46 50 46ZM16 30a12 12 0 1 1 -.1 0ZM37 8a12 12 0 1 1 -.1 0ZM63 8a12 12 0 1 1 -.1 0ZM84 30a12 12 0 1 1 -.1 0Z" fill="#ff8f2e" />
+</svg>

@@ -2,166 +2,86 @@
 
 ## 方向性
 
-シンプルで読みやすいブログを中心に、少しだけ可愛い動きを足します。
+コンセプトは「落ちてくるらくがき帳」です。trasta にまつわるシールが上から落ちて積もり、訪問者も絵を描いてシールにできます。
 
-主役は本文です。虎キャラや装飾は、ページの空気を作る小さなアクセントとして使います。
+- トップと `about` は遊ぶ場所、記事は読む場所です。
+- 記事の中に動くものは置きません。遊びは読み終わりのシールだけで、「読んだ！」と記事のシールのほかは毎回変わります。
+- 覚えて帰ってほしいのは「trasta はどんな人か」と「このサイトで遊んだこと」です。
 
 ## 表記
 
-- `trasta`
-- `とらすた`
-- `trasta.dev`
+`trasta` / `とらすた` / `trasta.dev` だけを使います。
 
-上記以外のブランド表記は使いません。
+## 見た目
 
-## カラーパレット
+値は [`src/styles/tokens.css`](../src/styles/tokens.css) にあります。色や寸法を直接書かず、変数を使います。`--paper` を変えたら `__root.tsx` の `theme-color` もそろえます。
 
-色数を増やさないことを基本にします。新しい色を足す前に、既存トークンと `color-mix` で代替できないか検討します。
+- 白い紙に黒い線、差し色は赤 (`--red`)。トップと一覧は点線方眼の紙、記事は無地の紙です。
+- 枠は手描き風のゆがんだ角 (`--wobble`)。影やグラデーションは使いません。
+- ダークモードは暗い紙です。シールは白フチのまま残し、トラは目を閉じます。
 
-実装は `src/styles/tokens.css` にあります。CSS variables をハードコード値の代わりに必ず参照します。
+### 色
 
-### ベース (light)
+色は役割で選びます。同じ見た目でも役割が違えば別の変数を使い、値はライトとダークを `tokens.css` で一緒に決めます。シールや太陽・月などの絵だけは、絵柄の色を直接書きます。
 
-- Paper / `--paper` / `--bg`: `#fffefd`
-- Ink / `--ink`: `#111111`
-- Ink Soft / `--ink-soft`: `#3b3a37` — 副次テキスト
-- Ink Mute / `--ink-mute` / `--muted`: `#6b6962` — 補足ラベル・日付・kicker
-- Border / `--line`: `#ded8cf`
-- Border Soft / `--line-soft`: `#ece7dd` — セクション区切りなど薄い罫線
+| 役割 | 変数 | 使う場所 |
+| --- | --- | --- |
+| 面 | `--paper` / `--surface` | 紙 / 紙と区別したい面 (コード、道具のボタン) |
+| | `--code-chip` / `--backdrop` | 文中のコード / ダイアログの後ろの幕 |
+| 文字 | `--ink` / `--ink-mute` | 本文と主な線 / 日付や説明などの補足 |
+| | `--red-text` | 赤い文字。`--red` は細い文字には薄いので使わない |
+| | `--on-color` | 差し色で塗った面に載せる文字 |
+| 線 | `--line` / `--dot` | 飾りの細い線 / 方眼の点 |
+| 差し色 | `--red` | 題字、リンクの下線、いまいる場所の下線、主ボタン |
+| | `--mint` / `--amber` / `--blue` | 完了 / 注意書きの色分け |
+| 操作 | `--hover-bg` / `--hover-line` | ホバーした面 / その枠 |
+| | `--red-hover` | 主ボタンのホバー |
+| | `--focus` / `--selection` | キーボードの選択枠 / 範囲選択した文字 |
+| 反転した帯 | `--inverse-hover-bg` / `--inverse-red-text` | 編集画面の下のバー |
 
-### サーフェス (light)
+状態の見せ方は次のとおりです。
 
-- Background Soft / `--bg-soft`: `#faf7f1` — 引用や about カードの背景
-- Card / `--card`: `#ffffff` — 各種カードの背景
-- Card Hover / `--card-hover`: `#fffaf0` — カードのホバー時背景
-- Selection: `rgba(246, 196, 91, 0.42)` (= `--tiger-yellow` を 42% 透過)
+- **ホバー**: ボタンやカードは面と枠を変えます。枠のない小さいボタンにも、このときだけ枠を出します。ライトは黄色いマーカーで塗り、ダークは面を青みのまま一段明るくして枠を黄色くします。文字だけのリンクは赤い下線で示します。
+- **選択中**: `--ink` で囲むか、`--ink` と `--paper` を入れ替えます。
+- **コントラスト**: 文字は背景に対して 4.5:1 以上、入力欄の枠と選択枠は 3:1 以上にします。
 
-### コード (light)
+### 文字
 
-- Code BG / `--code-bg`: `#f7f4ec`
-- Code FG / `--code-fg`: `#1a1a1a`
-- Code Line / `--code-line`: `#e8e1d2`
-- Inline kbd / `--kbd`: `#f3eee3`
+| 用途 | 書体 |
+| --- | --- |
+| 本文 | macOS / iOS はヒラギノ、ほかは Inter + Noto Sans JP |
+| 見出し・ナビゲーション | Yusei Magic |
+| シールの中の文字 | Dela Gothic One |
+| コード | JetBrains Mono |
 
-### アクセント (light/dark 共通)
+記事の本文は幅 640px です。
 
-- Tiger Yellow / `--tiger-yellow`: `#f6c45b`
-- Warm Orange / `--warm-orange`: `#f09a3e`
-- Blush Pink / `--blush-pink`: `#f4a7b9`
-- Mint / `--mint`: `#7bd9b4`
-- Blue Eye / `--blue-eye`: `#76a9ff`
-- Lavender / `--lavender`: `#b99ce8`
+## シール
 
-### CTA テキスト固定色
+- `src/stickers/*.svg` に 1 枚 1 ファイルで置きます。ファイル名がそのまま名前になります。
+- `.sticker-line` (外側の線) → `.sticker-edge.sticker-shape` (白フチ) → 絵柄の順に重ねます。`.sticker-shape` の輪郭が当たり判定になります。
+- トップに落とすものと一言は `src/lib/stickers/cast.ts` で決めます。
+- トラは白です。塗りません。ヘッダーのライトモードでは白フチと外側の線を出しません。
+- 作品と記事は frontmatter の `sticker` でシールと結び付けます。
 
-- CTA Ink / `--cta-ink`: `#111111` (テーマに左右されない固定値)
+## 動き
 
-`--tiger-yellow` / `--warm-orange` の上に常にこの色を載せます。`--ink` をダークモードで明色に切り替えてもCTAは黒文字を維持し、コントラストを保つためです。
+- シールは Matter.js で動かします。すべて止まったら計算も止めます。
+- ページ遷移と明暗の切り替えは View Transitions を使います。
+- `prefers-reduced-motion: reduce` では、シールを積もった状態で最初から表示し、ほかの動きも止めます。
 
-### ダークモード
+## 写真
 
-- Paper / `--paper` / `--bg`: `#181512`
-- Background Soft / `--bg-soft` (旧 Panel): `#211d19`
-- Card / `--card`: `#29231f`
-- Card Hover / `--card-hover`: `#322a25`
-- Ink / `--ink` (旧 Text): `#f7efe2`
-- Ink Soft / `--ink-soft`: `#e3d8c5`
-- Ink Mute / `--ink-mute` (旧 Muted Text): `#d2c4ad`
-- Border / `--line`: `#5a4d40`
-- Border Soft / `--line-soft`: `#34291f`
-- Code BG / `--code-bg`: `#221c17`
-- Code FG / `--code-fg`: `#f3e6cc`
-- Code Line / `--code-line`: `#3f3327`
-- Inline kbd / `--kbd`: `#2d2722`
-- Selection: `rgba(246, 196, 91, 0.28)` (= `--tiger-yellow` を 28% 透過)
+記事では `<Photo />` を使い、置き方を 4 種類から選びます。
 
-### タグの色付け
+| layout | 見え方 |
+| --- | --- |
+| `normal` | 本文と同じ幅 |
+| `wide` | 本文より広く |
+| `side` | 文字の横に小さく。スマートフォンでは本文と同じ幅 |
+| `pair` | 2 枚を横に並べる |
 
-タグの背景・枠は対応するアクセントの 18〜22% 透過で塗ります(実装は `color-mix(in oklab, ...)`)。タグ自体は新しい色を増やしません。
+## 共有画像
 
-## レイアウト
-
-- ヘッダーは小さく控えめにします。
-- ヘッダーにアイコンを置きません。
-- ファーストビューは `trasta` / `とらすた` と最新記事への導線を中心にします。
-- ブログカードは余白を広めにして、読みやすさを優先します。
-- `works` はトップでは控えめに、一覧ページでしっかり見せます。
-
-## 使用画像
-
-現時点の素材:
-
-- `concept-light.png`
-- `concept-dark.png`
-- `tiger-peeking-wall.png`
-- `tiger-peeking-wall-effects.png`
-- `tiger-tail-motion.png`
-- `cute-motion-effects.png`
-- `effect-yellow-sparkle.png`
-- `effect-orange-bounce.png`
-- `effect-pink-wiggle.png`
-- `effect-mint-sparkle.png`
-- `effect-lavender-sparkle.png`
-- `effect-dot-trail.png`
-
-実装時は `public/images/` へ移動します。
-
-## 虎アイコンの使い方
-
-- ヘッダーには置きません。
-- 各カードに毎回置きません。
-- ページ区切り、フッター、セクション末尾などに少量だけ使います。
-- `tiger-peeking-wall-effects.png` はトップページやaboutページのアクセントに使います。
-- ブログ詳細ページでは本文の邪魔にならない位置に限定します。
-
-## アニメーション
-
-CSSで実装します。
-
-### 基本方針
-
-- 小さく、軽く、邪魔しない動きにします。
-- hover、focus、page transition、section enterで少しだけ動かします。
-- `prefers-reduced-motion: reduce` では停止または最小化します。
-
-### 使う動き
-
-- ナビゲーション下線がすっと伸びる。
-- 記事カードがhoverで1〜2pxだけ浮く。
-- sparkle素材がわずかに上下する。
-- tiger tailがゆっくり揺れる。
-- ページ遷移時に本文がふわっと入る。
-- TOCの現在位置が控えめにハイライトされる。
-
-### 使わない動き
-
-- 大きなキャラアニメーション。
-- 画面全体を覆う派手な演出。
-- 読書中に本文近くで動き続ける装飾。
-- カードごとの大量アイコン。
-
-## ブログ本文デザイン
-
-- 本文幅は読みやすさ優先で `680px` 前後を基準にします。
-- 行間は広めにします。
-- 見出しは強すぎない太さにします。
-- コードブロックは本文とはっきり区別します。
-- 引用・リスト・表の余白を丁寧に整えます。
-
-## Code Block Design
-
-- 背景色は本文と明確に分けます。
-- フォントは読みやすい等幅フォントを使います。
-- コピー用ボタンは右上に置きます。
-- ボタンはコードを隠さない位置とサイズにします。
-- ダークモードでは黒すぎず、文字の色差を保ちます。
-
-## Mobile
-
-- ヘッダーはテキスト中心で小さくします。
-- モバイル上部に虎アイコンを置きません。
-- 記事カードは縦積みします。
-- TOCは折りたたみます。
-- コードブロックは横スクロール可能にします。
-- admin編集画面は編集/プレビューのタブ切り替えにします。
-
+- トップは `public/images/og-home.png` です。実際の画面を 1200×630 で撮った静止画なので、シールを大きく変えたら撮り直します。
+- 記事と作品は Workers 上でタイトルから作ります (`src/lib/og/`)。見た目を変えたら `handler.tsx` のキャッシュキーにある `design` の値を上げます。

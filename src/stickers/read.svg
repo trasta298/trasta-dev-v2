@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 60">
+  <path class="sticker-line" d="M30 0H100Q130 0 130 30V30Q130 60 100 60H30Q0 60 0 30V30Q0 0 30 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M30 0H100Q130 0 130 30V30Q130 60 100 60H30Q0 60 0 30V30Q0 0 30 0Z" stroke-width="12"/>
+  <path d="M30 0H100Q130 0 130 30V30Q130 60 100 60H30Q0 60 0 30V30Q0 0 30 0Z" fill="#2b6cff" />
+  <text x="65" y="40" font-size="27" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >読んだ！</text>
+</svg>
