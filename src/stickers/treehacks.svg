@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 104">
+  <path class="sticker-line" d="M55 0L90 42H76L104 82H66V104H44V82H6L34 42H20Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M55 0L90 42H76L104 82H66V104H44V82H6L34 42H20Z" stroke-width="12"/>
+  <path d="M55 0L90 42H76L104 82H66V104H44V82H6L34 42H20Z" fill="#138a55" />
+  <path d="M44 82H66V104H44Z" fill="#8a5a2b" />
+  <text x="55" y="46" font-size="14" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >Tree</text>
+  <text x="55" y="70" font-size="16" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >Hacks</text>
+</svg>

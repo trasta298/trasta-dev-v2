@@ -31,10 +31,11 @@ title: "何をした記事かが分かる題（「〜を作った」「〜して
 description: "何をやって何の話かを 1 文で。OG カードに出る。"
 publishedAt: "YYYY-MM-DD"
 tags: ["ISUCON","Claude Code"]
+sticker: "terminal"
 ---
 ```
 
-tags は使った道具や題材を 3〜5 個。年末の振り返りは `[]`。
+tags は使った道具や題材を 3〜5 個。年末の振り返りは `[]`。`sticker` は一覧と読み終わりに出るシールで、`src/stickers/` のファイル名から内容に合うものを選ぶ。
 
 ### コンポーネント
 
@@ -42,7 +43,8 @@ import は要らない。
 
 - `<Callout type="note">…</Callout>`: 本文を AI に書かせた記事は、冒頭に「この記事の文章は Claude に書かせて加筆修正しています」の注記を置く（英語版は「The text of this article was drafted by Claude and then edited by me.」）。
 - `<LinkCard href="…" title="…" description="…" site="github.com" />`: 記事の主役のリポジトリや外部記事を、本文の早いところで 1 枚だけ出す。
-- `<XPost id="…" user="trasta" />`: X の投稿を埋め込む。X のアカウントは `@trasta`。
+- `<XPost id="…" user="trasta" text="…" />`: X の投稿を埋め込む。X のアカウントは `@trasta`。`text` は埋め込みを読み込めない環境で代わりに出る本文で、分からなければ省く（推測で書かない）。
+- `<Photo src="…" alt="…" caption="…" layout="wide" />`: 写真に説明を付ける、大きく見せる（`wide`）、文字の横に置く（`side`）、2 枚並べる（`pair`。`src2` と `alt2` も書く）とき。
 
 ### Markdown の注意
 

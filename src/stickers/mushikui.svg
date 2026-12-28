@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 42">
+  <path class="sticker-line" d="M6 0H184Q190 0 190 6V36Q190 42 184 42H6Q0 42 0 36V6Q0 0 6 0Z" style="--edge:14px"/>
+  <path class="sticker-edge sticker-shape" d="M6 0H184Q190 0 190 6V36Q190 42 184 42H6Q0 42 0 36V6Q0 0 6 0Z" stroke-width="14"/>
+  <path d="M6 0H184Q190 0 190 6V36Q190 42 184 42H6Q0 42 0 36V6Q0 0 6 0Z" fill="#fff" />
+  <rect x="4" y="4" width="24" height="34" rx="3" fill="#4e9a4a"/>
+  <text x="16" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >8</text>
+  <rect x="30.2" y="4" width="24" height="34" rx="3" fill="#8a8a8a"/>
+  <text x="42.2" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >=</text>
+  <rect x="56.4" y="4" width="24" height="34" rx="3" fill="#4e9a4a"/>
+  <text x="68.4" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >0</text>
+  <rect x="82.6" y="4" width="24" height="34" rx="3" fill="#c3a82a"/>
+  <text x="94.6" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >×</text>
+  <rect x="108.8" y="4" width="24" height="34" rx="3" fill="#4e9a4a"/>
+  <text x="120.8" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >1</text>
+  <rect x="135" y="4" width="24" height="34" rx="3" fill="#4e9a4a"/>
+  <text x="147" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >+</text>
+  <rect x="161.2" y="4" width="24" height="34" rx="3" fill="#4e9a4a"/>
+  <text x="173.2" y="28" font-size="20" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >8</text>
+</svg>

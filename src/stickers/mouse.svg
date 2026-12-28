@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 118">
+  <path class="sticker-line" d="M42 0C62 0 74 12 77 34C80 56 81 74 76 92C71 110 58 118 42 118C26 118 13 110 8 92C3 74 4 56 7 34C10 12 22 0 42 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M42 0C62 0 74 12 77 34C80 56 81 74 76 92C71 110 58 118 42 118C26 118 13 110 8 92C3 74 4 56 7 34C10 12 22 0 42 0Z" stroke-width="12"/>
+  <path d="M42 0C62 0 74 12 77 34C80 56 81 74 76 92C71 110 58 118 42 118C26 118 13 110 8 92C3 74 4 56 7 34C10 12 22 0 42 0Z" fill="#26282e" />
+  <path d="M42 4C57 4 68 13 71 33L73 52Q58 58 44.500 58V4Z" fill="#3a3d46" />
+  <path d="M42 4C27 4 16 13 13 33L11 52Q26 58 39.500 58V4Z" fill="#3a3d46" />
+  <rect x="36" y="16" width="12" height="25" rx="6" fill="#111"/>
+  <rect x="38.500" y="19" width="7" height="19" rx="3.500" fill="#b6ff3c"/>
+  <path d="M38.500 24H45.500M38.500 28.500H45.500M38.500 33H45.500" stroke="#26282e" stroke-width="1.600"/>
+  <path d="M20 74Q42 88 64 74" fill="none" stroke="#4b4f5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="98" r="4" fill="#b6ff3c"/>
+  <path d="M18 28Q20 15 30 10" fill="none" stroke="#7c818f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

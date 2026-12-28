@@ -1,100 +1,78 @@
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
+  right: 0;
+  z-index: 60;
   /* root の page transition から分離して遷移中も静止させる (animations.css 参照) */
   view-transition-name: site-header;
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  background: color-mix(in oklab, var(--bg) 85%, transparent);
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.site-header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
+  border-radius: 0 0 0 22px;
+  background: var(--paper);
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.85rem, 2.2vw, 1.7rem);
+  gap: 1.35rem;
+  padding: 0.6rem 1.3rem 0.5rem 1.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
 }
 
 .site-nav__link {
-  --eff-rot: 45deg;
   position: relative;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  background-image: none;
-  padding: 0.35rem 0.15rem;
-  letter-spacing: -0.005em;
-  transition: color 220ms ease;
-  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  white-space: nowrap;
 }
 
-.site-nav__link::before {
+.site-nav__link::after {
   content: "";
   position: absolute;
-  width: 14px;
-  height: 14px;
-  top: -2px;
-  right: -3px;
-  background: url("/images/effect-orange-bounce.png") center/contain no-repeat;
-  opacity: 0;
-  transform: scale(0.4) rotate(var(--eff-rot));
-  pointer-events: none;
+  inset: auto -4px 3px;
+  height: 7px;
+  border-top: 3.5px solid var(--red);
+  border-radius: 50% / 100% 90% 0 0;
+  transform: rotate(-1.5deg) scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 300ms var(--ease-soft);
 }
 
-.site-nav__link:hover {
-  color: var(--ink);
+.site-nav__link:hover::after,
+.site-nav__link[aria-current="page"]::after {
+  transform: rotate(-1.5deg);
 }
 
-.site-nav__link:hover::before {
-  animation: hero-pop 540ms var(--ease-soft) both;
+.site-nav__home {
+  transition: transform 300ms var(--ease-spring);
 }
 
-
-.site-nav__link.is-active {
-  color: var(--ink);
-  font-weight: 700;
+.site-nav__home:hover {
+  transform: rotate(-8deg) scale(1.1);
 }
 
-.site-nav__link.is-active::after {
-  content: "";
-  position: absolute;
-  left: 0.05em;
-  right: 0.05em;
-  bottom: 0.35rem;
-  height: 0.16em;
-  background: var(--warm-orange);
-  border-radius: 1px;
-  z-index: -1;
-  pointer-events: none;
+/* 明るい紙ではフチがなくても見えるので、顔だけを置く */
+.site-nav__home .sticker-line,
+:root:not(.dark) .site-nav__home .sticker-edge {
+  display: none;
 }
 
 @media (max-width: 640px) {
-  /* mobile では sticky を解除して読書領域を確保。
-     ナビにはトップまでスクロールアップで戻る */
   .site-header {
-    position: static;
+    position: absolute;
+    left: 0;
+    border-radius: 0;
+    background: none;
   }
-  .site-header__inner {
-    flex-wrap: wrap;
-  }
+
   .site-nav {
-    order: 3;
-    flex-basis: 100%;
-    padding-top: 0.25rem;
-    gap: 1.2rem;
+    justify-content: flex-end;
+    gap: clamp(0.7rem, 3.6vw, 1.1rem);
+    padding: 0.4rem var(--gutter);
+    font-size: 1rem;
   }
-  /* タップターゲットを広げる */
-  .site-nav__link {
-    padding: 0.55rem 0.3rem;
+
+  .site-nav__home {
+    margin-right: auto;
   }
 }

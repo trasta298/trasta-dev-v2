@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90">
+  <path class="sticker-line" d="M50 90C-30 40 10 -20 50 18C90 -20 130 40 50 90Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M50 90C-30 40 10 -20 50 18C90 -20 130 40 50 90Z" stroke-width="12"/>
+  <path d="M50 90C-30 40 10 -20 50 18C90 -20 130 40 50 90Z" fill="#ff4b63" />
+</svg>

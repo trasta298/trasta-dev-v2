@@ -1,0 +1,8 @@
+.sticker-drop {
+  position: relative;
+  height: 220px;
+  border-bottom: 5px solid var(--ink);
+  border-radius: 0 0 50% 50% / 0 0 5px 8px;
+  /* 上から落ちてくる間は切り取らず、床の下だけ隠す */
+  clip-path: inset(-400px -40px 0);
+}

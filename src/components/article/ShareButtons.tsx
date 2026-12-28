@@ -1,28 +1,15 @@
 import { useEffect, useState } from 'react'
+import type { getDict } from '../../lib/i18n/dict'
 import './share-buttons.css'
 
 type ShareButtonsProps = {
   title: string
-  /** Path (e.g. "/blog/foo") or absolute URL. Resolved against the current origin. */
-  url: string
-  label?: string
-  copy?: string
-  copied?: string
-  copiedSr?: string
-  share?: string
-  xAria?: string
+  /** Path (e.g. "/blog/foo"). Resolved against the current origin. */
+  path: string
+  dict: ReturnType<typeof getDict>['share']
 }
 
-export function ShareButtons({
-  title,
-  url: pathOrUrl,
-  label = 'share',
-  copy = 'copy url',
-  copied: copiedText = 'copied!',
-  copiedSr = 'URL をコピーしました',
-  share: shareText = 'share',
-  xAria = 'share on x',
-}: ShareButtonsProps) {
+export function ShareButtons({ title, path, dict }: ShareButtonsProps) {
   const [origin, setOrigin] = useState<string>('')
   const [copied, setCopied] = useState(false)
   const [canNativeShare, setCanNativeShare] = useState(false)
@@ -32,8 +19,7 @@ export function ShareButtons({
     setCanNativeShare(typeof navigator !== 'undefined' && 'share' in navigator)
   }, [])
 
-  const isAbsolute = /^https?:\/\//.test(pathOrUrl)
-  const url = isAbsolute ? pathOrUrl : origin ? `${origin}${pathOrUrl}` : ''
+  const url = origin ? `${origin}${path}` : ''
 
   async function copyToClipboard() {
     try {
@@ -54,21 +40,17 @@ export function ShareButtons({
     }
   }
 
-  const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`
+  const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`
 
   return (
-    <div className="share-buttons" role="group" aria-label={label}>
-      <span className="share-buttons__label" aria-hidden>
-        {label}
-      </span>
+    <div className="share-buttons" role="group" aria-label={dict.label}>
       <a
         className="share-buttons__icon bare"
         href={xUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={xAria}
-        title={xAria}
-        data-kind="x"
+        aria-label={dict.x}
+        title={dict.x}
       >
         <XIcon />
       </a>
@@ -77,9 +59,8 @@ export function ShareButtons({
         className="share-buttons__icon"
         onClick={copyToClipboard}
         data-state={copied ? 'copied' : 'idle'}
-        aria-label={copied ? copiedText : copy}
-        title={copied ? copiedText : copy}
-        data-kind="copy"
+        aria-label={dict.copy}
+        title={dict.copy}
       >
         {copied ? <CheckIcon /> : <LinkIcon />}
       </button>
@@ -87,18 +68,17 @@ export function ShareButtons({
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className="share-buttons__status"
+        className="visually-hidden"
       >
-        {copied ? copiedSr : ''}
+        {copied ? dict.copied : ''}
       </span>
       {canNativeShare ? (
         <button
           type="button"
           className="share-buttons__icon"
           onClick={nativeShare}
-          aria-label={shareText}
-          title={shareText}
-          data-kind="share"
+          aria-label={dict.share}
+          title={dict.share}
         >
           <ShareIcon />
         </button>

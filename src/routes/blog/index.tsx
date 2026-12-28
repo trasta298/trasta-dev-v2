@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { BlogIndexPage } from '../../components/pages/BlogIndexPage'
-import { getAllPosts, getAllTags } from '../../lib/content/blog'
+import { getAllPosts } from '../../lib/content/blog'
 import { buildHead } from '../../lib/seo/meta'
 import './blog-index.css'
 
@@ -21,13 +21,11 @@ export const Route = createFileRoute('/blog/')({
     posts: getAllPosts(LOCALE).map((p) => ({
       slug: p.slug,
       frontmatter: p.frontmatter,
-      readingMinutes: p.readingMinutes,
     })),
-    tags: getAllTags(LOCALE),
   }),
 })
 
 function BlogIndexRoute() {
-  const { posts, tags } = Route.useLoaderData()
-  return <BlogIndexPage locale={LOCALE} posts={posts} tags={tags} />
+  const { posts } = Route.useLoaderData()
+  return <BlogIndexPage locale={LOCALE} posts={posts} />
 }

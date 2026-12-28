@@ -1,147 +1,57 @@
 .post-page {
-  padding-top: 0.5rem;
-}
-
-.post-page__back {
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  margin-bottom: 1.4rem;
-}
-
-.post-page__back a {
-  color: var(--ink-soft);
-  background-image: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: color 220ms ease;
-}
-
-.post-page__back a:hover {
-  color: var(--accent-strong);
+  padding: clamp(5.5rem, 11vw, 7.5rem) 0 5rem;
 }
 
 .post-page__head {
   max-width: var(--content-width);
   margin: 0 auto 2.4rem;
-  text-align: left;
-}
-
-.post-page__meta {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  margin: 0 0 0.8rem;
 }
 
 .post-page__title {
-  margin: 0 0 0.9rem;
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  letter-spacing: -0.035em;
-  line-height: 1.32;
-  display: inline-block;
-  position: relative;
-  /* 右肩の Sparkle (right: -22px) が画面外にはみ出さない分だけ空ける */
-  max-width: calc(100% - 24px);
+  font-size: clamp(2rem, 5vw, 2.75rem);
 }
 
-.post-page__title-text {
-  display: inline;
-  background-image: linear-gradient(
-    180deg,
-    transparent 70%,
-    color-mix(in oklab, var(--tiger-yellow) 70%, transparent) 70%,
-    color-mix(in oklab, var(--tiger-yellow) 70%, transparent) 92%,
-    transparent 92%
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-position: 0 0;
-  padding: 0 0.04em;
-  margin: 0 -0.04em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* dark時: descender に被る帯ではなく極薄の下線にする */
-:root[data-theme="dark"] .post-page__title-text,
-:root.dark .post-page__title-text {
-  background-image: linear-gradient(
-    180deg,
-    transparent 95%,
-    var(--tiger-yellow) 95%,
-    var(--tiger-yellow) 100%,
-    transparent 100%
-  );
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light) .post-page__title-text {
-    background-image: linear-gradient(
-      180deg,
-      transparent 95%,
-      var(--tiger-yellow) 95%,
-      var(--tiger-yellow) 100%,
-      transparent 100%
-    );
-  }
-}
-
-.post-page__desc {
-  margin: 0 0 1rem;
-  font-size: 1rem;
-  color: var(--ink-soft);
-  line-height: 1.78;
-  max-width: 36em;
-}
-
-.post-page__tags {
+.post-page__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0 1.1rem;
+  margin: 0.7rem 0 0;
+  color: var(--ink-mute);
+  font-size: 0.92rem;
 }
 
-.post-page__layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.4rem;
+.post-page__toc,
+.post-page__foot {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.post-page__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.6rem;
 }
 
 @media (min-width: 1100px) {
   .post-page__layout {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 2.5rem;
     align-items: start;
   }
-  /* 本文は TOC を除いた列の中央に置かれるので、タイトルもその列に合わせて左端を揃える */
+
+  /* 本文は目次を除いた列の中央に置かれるので、タイトルもその列に合わせて左端を揃える */
   .post-page__head {
-    margin-left: max(0px, (100% - 220px - 3rem - var(--content-width)) / 2);
+    margin-left: calc((100% - 210px - 2.5rem - var(--content-width)) / 2);
   }
-}
 
-.post-page__sidebar {
-  order: -1;
-  max-width: var(--content-width);
-  margin-inline: auto;
-  width: 100%;
-}
-
-@media (min-width: 1100px) {
-  .post-page__sidebar {
+  .post-page__toc {
     order: 2;
     position: sticky;
-    top: 5rem;
-    margin-inline: 0;
-    /* 見出しの多い記事でも TOC が viewport からあふれないように */
-    max-height: calc(100dvh - 6rem);
+    top: 6rem;
+    max-height: calc(100dvh - 8rem);
     overflow-y: auto;
   }
-}
-
-.post-page__content {
-  min-width: 0;
 }

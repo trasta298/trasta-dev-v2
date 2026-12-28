@@ -1,0 +1,353 @@
+.admin-index {
+  max-width: 860px;
+  padding-bottom: 5rem;
+}
+
+.admin-list {
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list__post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 0 0 40% 60% / 0 0 6px 4px;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.admin-list__post:hover {
+  color: var(--accent-text);
+}
+
+.admin-list__post em {
+  flex: none;
+  color: var(--accent-text);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.admin-error {
+  padding-block: 9rem 5rem;
+  text-align: center;
+}
+
+.admin-error h1 {
+  margin-bottom: 0.8rem;
+  font-size: 2.2rem;
+}
+
+/* 編集画面は公開ページと同じ見た目のまま、触ったところだけ入力欄になる */
+.editor {
+  padding-bottom: 9rem;
+}
+
+.editor .post-page__head {
+  margin-inline: auto;
+}
+
+/* 入力中の行が下のバーに隠れないようにする */
+:root:has(.editor-bar) {
+  scroll-padding-bottom: 150px;
+}
+
+.editor textarea,
+.editor input {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.editor-title {
+  display: block;
+  padding: 0;
+  font-family: var(--font-hand) !important;
+  font-size: clamp(2rem, 5vw, 2.75rem) !important;
+  line-height: 1.4;
+  field-sizing: content;
+  resize: none;
+}
+
+.editor-title:focus,
+.editor-source:focus {
+  outline: none;
+}
+
+.editor-title:focus {
+  box-shadow: 0 3px 0 var(--red);
+}
+
+.editor-meta {
+  margin-top: 1rem;
+  padding: 0 1.1rem;
+  border: var(--rule);
+  border-radius: var(--wobble);
+}
+
+.editor-meta summary {
+  min-height: 46px;
+  font-family: var(--font-hand);
+  line-height: 46px;
+  cursor: pointer;
+}
+
+.editor-meta[open] {
+  padding-bottom: 1.1rem;
+}
+
+.editor-field {
+  display: block;
+  margin-top: 0.8rem;
+}
+
+.editor-field > span,
+.editor-stickers legend {
+  color: var(--ink-mute);
+  font-size: 0.86rem;
+}
+
+.editor-field textarea,
+.editor-field input {
+  display: block;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+.editor-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.editor-stickers button {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 68px;
+  border-radius: 12px;
+}
+
+.editor-stickers button:hover {
+  background: var(--marker);
+}
+
+.editor-stickers button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--red);
+}
+
+.editor-stickers .sticker > svg {
+  max-height: 52px;
+}
+
+.editor-block {
+  border-radius: 6px;
+  cursor: text;
+}
+
+.editor-block__content > :last-child {
+  margin-bottom: 0;
+}
+
+.editor-block:not(.editor-block--active):hover {
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 8px var(--line);
+}
+
+.article-prose > .editor-block--wide {
+  max-width: none;
+  margin-inline: 0;
+}
+
+@media (min-width: 560px) {
+  .article-prose > .editor-block--side {
+    float: right;
+    width: calc(min(100%, var(--content-width)) * 0.44);
+    margin-left: 1.7rem;
+  }
+}
+
+.editor-block .photo {
+  margin-block: 0;
+}
+
+.editor-block--active {
+  clear: both;
+  box-shadow: 0 0 0 8px var(--paper), 0 0 0 10.5px var(--focus);
+}
+
+.editor-source {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  resize: none;
+}
+
+.editor-source[data-kind="h2"],
+.editor-source[data-kind="h3"],
+.editor-source[data-kind="h4"] {
+  font-family: var(--font-hand) !important;
+  line-height: 1.5 !important;
+}
+
+.editor-source[data-kind="h2"] {
+  font-size: 1.8rem !important;
+}
+
+.editor-source[data-kind="h3"] {
+  font-size: 1.4rem !important;
+}
+
+.editor-source[data-kind="code"] {
+  font-family: var(--font-mono) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.75 !important;
+}
+
+.editor-block__broken {
+  padding: 0.8rem 1rem;
+  border: 2px dashed var(--red);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+}
+
+.editor-block__tools,
+.photo-fields__layouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.editor-block__tools button,
+.photo-fields__layouts button {
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border-radius: 9px;
+  background: var(--bg-soft);
+}
+
+.editor-block__tools button:hover,
+.photo-fields__layouts button:hover {
+  background: var(--marker);
+}
+
+.photo-fields__layouts button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.photo-fields {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.editor__append {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  color: var(--ink-mute);
+  text-align: left;
+  cursor: text;
+}
+
+.editor-bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: calc(100vw - 1.2rem);
+  padding: 0.4rem;
+  border-radius: 18px 14px 20px 13px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transform: translateX(-50%);
+}
+
+.editor-bar__status {
+  margin: 0;
+  padding: 0 0.7rem;
+  max-width: 24rem;
+}
+
+.editor-bar__status:empty {
+  display: none;
+}
+
+.editor-bar__status[data-error="true"] {
+  color: #ff9d8f;
+}
+
+:root.dark .editor-bar__status[data-error="true"] {
+  color: #a3210d;
+}
+
+.editor-bar__button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border-radius: 11px;
+}
+
+.editor-bar__button:hover {
+  background: color-mix(in srgb, var(--paper) 18%, transparent);
+}
+
+.editor-bar__button--publish {
+  background: var(--red);
+  color: #111;
+}
+
+.editor-bar__button--publish:hover {
+  background: #ff7a66;
+}
+
+.editor-bar__button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+@media (max-width: 640px) {
+  .editor-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: calc(100vw - 1.2rem);
+    font-size: 0.88rem;
+  }
+
+  .editor-bar__status {
+    order: -1;
+    flex-basis: 100%;
+    max-width: none;
+    padding: 0.3rem 0.7rem 0;
+    text-align: center;
+  }
+}
+
+/* iframe の上を押してもかたまりを選べるようにする */
+.editor-block iframe {
+  pointer-events: none;
+}

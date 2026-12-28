@@ -1,103 +1,69 @@
-import { Sparkle } from '../motion/Sparkle'
+import { Fragment } from 'react'
 import type { Locale } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
+import { AboutStickers } from '../about/AboutStickers'
+
+const STACK = ['Python', 'Go', 'TypeScript', 'React', 'AWS', 'Cloudflare', 'Rust']
 
 export function AboutPage({ locale }: { locale: Locale }) {
-  const dict = getDict(locale)
+  const { about } = getDict(locale)
   return (
     <div className="page-wrap about">
-      <header className="about__head">
-        <p className="kicker">{dict.about.kicker}</p>
-        <h1 className="about__title">
-          {dict.about.titleHello}
-          <span className="about__title-en">{dict.about.titleName}</span>
-          {'.'}
-          <Sparkle color="lavender" size={22} top="-10px" right="-26px" delay={120} />
-        </h1>
-        <p className="about__lead">{dict.about.lead}</p>
-      </header>
+      <div className="about__text">
+        <h1 className="page-title">{about.title}</h1>
+        {about.bio.map((paragraph) => (
+          <p key={paragraph}>{renderLinks(paragraph)}</p>
+        ))}
 
-      <section className="about__profile">
-        <h2>{dict.about.profile.title}</h2>
-        <div className="about__profile-body">
-          {dict.about.profile.bio.map((para, i) => (
-            <p key={i} dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(para) }} />
+        <h2>{about.interests.title}</h2>
+        <ul className="about__interests">
+          {about.interests.items.map((item) => (
+            <li key={item}>{item}</li>
           ))}
+        </ul>
+
+        <h2>{about.stack.title}</h2>
+        <ul className="about__chips">
+          {STACK.map((name) => (
+            <li key={name} className="scribble">
+              {name}
+            </li>
+          ))}
+        </ul>
+
+        <h2>{about.links.title}</h2>
+        <div className="about__chips">
+          <a href="https://x.com/trasta" target="_blank" rel="noopener noreferrer" className="scribble">
+            X
+          </a>
+          <a
+            href="https://github.com/trasta298"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="scribble"
+          >
+            GitHub
+          </a>
+          <a href="mailto:trasta298@gmail.com" className="scribble">
+            {about.links.mail}
+          </a>
         </div>
-      </section>
-
-      <section className="about__grid">
-        <article className="about__card">
-          <h2>{dict.about.interests.title}</h2>
-          <ul>
-            {dict.about.interests.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="about__card">
-          <h2>{dict.about.stack.title}</h2>
-          <ul className="about__chips">
-            <li className="tag" data-color="yellow">Python</li>
-            <li className="tag" data-color="mint">Go</li>
-            <li className="tag" data-color="pink">TypeScript</li>
-            <li className="tag" data-color="lavender">React</li>
-            <li className="tag" data-color="yellow">AWS</li>
-            <li className="tag" data-color="mint">Cloudflare</li>
-            <li className="tag" data-color="pink">Rust</li>
-          </ul>
-        </article>
-
-        <article className="about__card">
-          <h2>{dict.about.links.title}</h2>
-          <ul className="about__links">
-            <li>
-              <a href="https://x.com/trasta" target="_blank" rel="noopener noreferrer" className="bare">
-                <span className="about__link-key">{dict.about.links.xLabel}</span>
-                <span>@trasta</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/trasta298" target="_blank" rel="noopener noreferrer" className="bare">
-                <span className="about__link-key">{dict.about.links.ghLabel}</span>
-                <span>github.com/trasta298</span>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:trasta298@gmail.com" className="bare">
-                <span className="about__link-key">{dict.about.links.mailLabel}</span>
-                <span>trasta298@gmail.com</span>
-              </a>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <footer className="about__sign" aria-hidden>
-        <img
-          src="/images/tiger-tail-motion.png"
-          alt=""
-          width={120}
-          height={120}
-          className="about__tail"
-          loading="lazy"
-        />
-        <span className="about__sig">{dict.about.sign}</span>
-      </footer>
+      </div>
+      <AboutStickers />
     </div>
   )
 }
 
-function renderInlineMarkdown(text: string): string {
-  const escaped = text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-  return escaped.replace(
-    /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
-    (_m, label, href) =>
-      `<a href="${href}" target="_blank" rel="noopener noreferrer" class="bare">${label}</a>`,
-  )
+/** 辞書の文中にある [label](url) だけをリンクにする */
+function renderLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/).map((part, i) => {
+    const link = /^\[([^\]]+)\]\((.+)\)$/.exec(part)
+    return link ? (
+      <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">
+        {link[1]}
+      </a>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    )
+  })
 }

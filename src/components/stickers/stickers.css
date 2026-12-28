@@ -1,0 +1,127 @@
+/* --unit は「画面の 1px が SVG の何単位か」。外側の線をどの大きさでも同じ太さに保つ */
+.sticker {
+  display: block;
+}
+
+.sticker > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sticker-line {
+  fill: var(--sticker-line);
+  stroke: var(--sticker-line);
+  stroke-width: calc(var(--edge) + 5px * var(--unit, 1));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sticker-edge {
+  fill: #fff;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sticker-line[fill="none"],
+.sticker-edge[fill="none"] {
+  fill: none;
+}
+
+/* 夜はトラが目を閉じる */
+.eye-closed {
+  display: none;
+}
+
+:root.dark .eye-open {
+  display: none;
+}
+
+:root.dark .eye-closed {
+  display: inline;
+}
+
+.sticker-party {
+  animation: sticker-party 1.2s steps(6) infinite;
+}
+
+@keyframes sticker-party {
+  0% {
+    fill: #ff5d8f;
+  }
+  20% {
+    fill: #ffb03b;
+  }
+  40% {
+    fill: #fff04d;
+  }
+  60% {
+    fill: #6fe36b;
+  }
+  80% {
+    fill: #5db8ff;
+  }
+  100% {
+    fill: #c77dff;
+  }
+}
+
+/* 物理で動くシール */
+.toy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.toy:active {
+  cursor: grabbing;
+}
+
+.toy > .sticker {
+  position: absolute;
+}
+
+.toy:focus-visible {
+  outline: none;
+}
+
+.toy:focus-visible > .sticker {
+  outline: 3px solid var(--focus);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+.toy--pop > .sticker {
+  animation: toy-pop 450ms var(--ease-spring);
+}
+
+@keyframes toy-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.2) rotate(-6deg);
+  }
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.drawing[data-pen] {
+  touch-action: none;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 108">
+  <path class="sticker-line" d="M8 0H80Q88 0 88 8V100Q88 108 80 108H8Q0 108 0 100V8Q0 0 8 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M8 0H80Q88 0 88 8V100Q88 108 80 108H8Q0 108 0 100V8Q0 0 8 0Z" stroke-width="12"/>
+  <path d="M8 0H80Q88 0 88 8V100Q88 108 80 108H8Q0 108 0 100V8Q0 0 8 0Z" fill="#eef3f6" />
+  <path d="M0 24H88" stroke="#111" stroke-width="3"/>
+  <circle cx="16" cy="12" r="5" fill="#ff4b63"/>
+  <circle cx="44" cy="58" r="27" fill="#bfe9ff" stroke="#111" stroke-width="4"/>
+  <path d="M19 62Q32 52 44 62T69 62A26 26 0 0 1 19 62Z" fill="#2b9cff"/>
+  <text x="44" y="102" font-size="12" fill="#111" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >ベストバイ</text>
+</svg>

@@ -1,8 +1,16 @@
+import { env } from 'cloudflare:workers'
 import handler, { createServerEntry } from '@tanstack/react-start/server-entry'
 import { handleOgRequest, isOgRequest } from './lib/og/handler'
 import { hasLocaleVersion } from './lib/i18n/availability'
-import { handleTweetRequest, isTweetRequest } from './lib/edge/tweet'
 import { sitemapResponse } from './lib/seo/sitemap'
+import { isAccessGranted } from './lib/admin/auth'
+import { createGitHub } from './lib/admin/github'
+import {
+  handleAdminApi,
+  handleDoodlesRequest,
+  isAdminApi,
+  isAdminRequest,
+} from './lib/admin/handler'
 
 const LANG_COOKIE = 'lang'
 const SUPPORTED = ['ja', 'en'] as const
@@ -45,16 +53,34 @@ function isLocalizedPath(pathname: string): boolean {
 }
 
 export default createServerEntry({
-  fetch(request) {
+  async fetch(request) {
     const url = new URL(request.url)
     const { pathname } = url
 
-    if (request.method === 'GET' && isOgRequest(pathname)) {
-      return handleOgRequest(request)
+    if (isAdminRequest(pathname)) {
+      // 開発サーバーには Cloudflare Access がないので素通しする。本番ビルドではこの分岐ごと消える
+      const granted =
+        import.meta.env.DEV ||
+        (await isAccessGranted(request, {
+          teamDomain: env.ACCESS_TEAM_DOMAIN,
+          audience: env.ACCESS_AUD,
+        }))
+      if (!granted) return new Response('Forbidden', { status: 403 })
+      if (isAdminApi(pathname)) {
+        return handleAdminApi(request, {
+          kv: env.SITE_KV,
+          github: createGitHub(env.GITHUB_TOKEN),
+        })
+      }
+      return handler.fetch(request)
     }
 
-    if (request.method === 'GET' && isTweetRequest(pathname)) {
-      return handleTweetRequest(request)
+    if (request.method === 'GET' && pathname === '/api/doodles') {
+      return handleDoodlesRequest(env.SITE_KV)
+    }
+
+    if (request.method === 'GET' && isOgRequest(pathname)) {
+      return handleOgRequest(request)
     }
 
     if (request.method === 'GET' && pathname === '/sitemap.xml') {

@@ -1,6 +1,6 @@
 ---
 title: "trasta.dev"
-description: "ブログを主役にした個人サイト。TanStack Start + Cloudflare Workers で組み直しました。"
+description: "シールが落ちてきて、らくがきもできる個人サイト。TanStack Start + Cloudflare Workers で作っています。"
 publishedAt: "2026-04-26"
 tags: ["TanStack Start", "Cloudflare Workers", "MDX", "React"]
 image: "/images/works/_portfolio.png"
@@ -13,7 +13,8 @@ featured: true
 
 ## 設計のテーマ
 
-- **本文を邪魔しない**: 余白とタイポグラフィを優先。装飾は要所だけ。
+- **トップはらくがき帳**: 自分にまつわるシールが落ちてくる。描いた絵もシールになって一緒に積もる。
+- **本文を邪魔しない**: 記事は余白と文字の読みやすさを優先。遊びは読み終わりだけ。
 - **ja / en の二言語**: ブラウザ言語で振り分け、Cookie に保持。記事ごとに ja/en MDX を別管理。
 
 ## 使った技術
@@ -21,11 +22,13 @@ featured: true
 - [TanStack Start](https://tanstack.com/start) (SSR + ファイルベースルーティング)
 - [Cloudflare Workers](https://workers.cloudflare.com/) (デプロイ先 / `server.ts` で言語振り分け)
 - [@mdx-js/rollup](https://mdxjs.com/) + remark-gfm / rehype-shiki (MDX 本文 + 二色シンタックスハイライト)
-- [react-tweet](https://react-tweet.vercel.app/) (X 埋め込みを SWR で軽く)
+- [Matter.js](https://brm.io/matter-js/) (シールの落下と積み重なり)
 - バニラ CSS (Variables + `clamp()` でダーク/ライト両対応)
 
 ## ちょっと工夫したところ
 
+- シールは SVG の輪郭から当たり判定を作り、止まったら計算も止める
+- 描いた絵はブラウザの中にだけ保存する
 - Accept-Language の q 値をパースして、ja を最優先で選ぶ。それ以外はぜんぶ /en/ にリダイレクト
 - `lang` Cookie で切り替えを記憶 (一年)
 - ブログ frontmatter に `externalUrl` を足し、index は `<a target="_blank">`、詳細は 404 にして外部リンクと内部記事を同じ列で扱えるように

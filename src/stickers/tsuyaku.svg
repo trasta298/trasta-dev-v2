@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 96">
+  <path class="sticker-line" d="M16 0H134Q150 0 150 16V60Q150 76 134 76H58L38 96V76H16Q0 76 0 60V16Q0 0 16 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M16 0H134Q150 0 150 16V60Q150 76 134 76H58L38 96V76H16Q0 76 0 60V16Q0 0 16 0Z" stroke-width="12"/>
+  <path d="M16 0H134Q150 0 150 16V60Q150 76 134 76H58L38 96V76H16Q0 76 0 60V16Q0 0 16 0Z" fill="#00b8b6" />
+  <text x="34" y="42" font-size="28" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >あ</text>
+  <path d="M62 26H88M81 19L88 26M88 38H62M69 45L62 38" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="42" font-size="30" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >A</text>
+  <text x="75" y="65" font-size="14" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >CoeFont通訳</text>
+</svg>

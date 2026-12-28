@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 140">
+  <path class="sticker-line" d="M10 0H80Q90 0 90 10V122Q90 140 72 140H10Q0 140 0 130V10Q0 0 10 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M10 0H80Q90 0 90 10V122Q90 140 72 140H10Q0 140 0 130V10Q0 0 10 0Z" stroke-width="12"/>
+  <path d="M10 0H80Q90 0 90 10V122Q90 140 72 140H10Q0 140 0 130V10Q0 0 10 0Z" fill="#ff7a2f" />
+  <rect x="10" y="11" width="70" height="58" rx="6" fill="#26282e"/>
+  <rect x="17" y="17" width="56" height="46" fill="#c5e8a5"/>
+  <g transform="translate(20.500 19) scale(.079 .092)">
+  <path d="M206 438C160 422 128 396 106 370C86 340 90 292 100 255C115 215 145 172 162 150L190 62Q207 24 226 62L262 130L375 133L406 58Q422 30 440 62L468 128C512 175 560 225 575 275C587 330 550 400 490 447Z" fill="#e6f7d2" stroke="#2c4a1c" stroke-width="30"/>
+  <path d="M315 135V258M298 174H342M300 207Q322 213 340 203M255 362Q287 424 322 340Q350 402 383 354M62 320Q106 295 148 312M86 398Q130 385 170 386M523 293L622 340M492 370Q530 370 602 408M214 264V304M420 264V304" fill="none" stroke="#2c4a1c" stroke-width="30" stroke-linecap="round"/>
+  </g>
+  <path d="M17 84H27V94H37V104H27V114H17V104H7V94H17Z" fill="#26282e"/>
+  <circle cx="74" cy="90" r="8" fill="#26282e"/>
+  <circle cx="57" cy="103" r="8" fill="#26282e"/>
+  <path d="M60 128L68 120M68 130L76 122" fill="none" stroke="#8a3a0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

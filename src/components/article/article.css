@@ -1,57 +1,57 @@
 .article-prose {
-  max-width: var(--content-width);
-  margin-inline: auto;
-  font-size: 1.02rem;
-  line-height: 1.86;
-  color: var(--ink);
+  /* 大きい写真だけが使う広い列の中で、本文の左端をそろえるための余白 */
+  --measure-inset: max(0px, calc((100% - var(--content-width)) / 2));
+  font-size: 1.0625rem;
+  line-height: 2;
 }
 
-.article-prose > * + * {
-  margin-top: 1.1em;
+.article-prose > * {
+  max-width: var(--content-width);
+  margin: 0 var(--measure-inset) 1.6em;
+}
+
+.article-prose::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 
 .article-prose h2,
 .article-prose h3,
 .article-prose h4 {
-  font-family: var(--font-sans);
-  position: relative;
-  scroll-margin-top: 6rem;
-  letter-spacing: -0.025em;
+  scroll-margin-top: 5.5rem;
+  line-height: 1.5;
 }
 
 .article-prose h2 {
-  margin-top: 3em;
-  margin-bottom: 0.75em;
-  font-size: clamp(1.6rem, 3vw, 1.95rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  clear: both;
+  margin-top: 3.6rem;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
 }
 
-.article-prose h2::before {
-  content: "";
-  width: 0.95em;
-  height: 0.95em;
-  background-color: var(--warm-orange);
-  -webkit-mask: url("/images/hashtag.svg") center/contain no-repeat;
-  mask: url("/images/hashtag.svg") center/contain no-repeat;
-  flex-shrink: 0;
+.article-prose h3 {
+  margin-top: 2.6rem;
+  margin-bottom: 0.7rem;
+  font-size: 1.4rem;
+}
+
+.article-prose h4 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.article-prose > :first-child {
+  margin-top: 0;
 }
 
 .heading-anchor {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.8em;
-  color: var(--muted);
-  opacity: 0;
-  transition: opacity 180ms ease, color 180ms ease;
-}
-
-.article-prose h3 .heading-anchor {
   margin-left: 0.4em;
+  color: var(--ink-mute);
+  font-size: 0.8em;
+  opacity: 0;
+  transition: opacity 180ms ease;
 }
 
 .article-prose :is(h2, h3):hover .heading-anchor,
@@ -59,175 +59,89 @@
   opacity: 1;
 }
 
-.heading-anchor:hover {
-  color: var(--accent-strong);
-}
-
-/* hover のないタッチ端末では薄く常時表示 */
-@media (hover: none) {
-  .heading-anchor {
-    opacity: 0.45;
-  }
-}
-
-.article-prose h3 {
-  margin-top: 2.2em;
-  margin-bottom: 0.55em;
-  font-size: clamp(1.18rem, 1.8vw, 1.3rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  line-height: 1.4;
-}
-
-.article-prose h4 {
-  margin-top: 1.8em;
-  margin-bottom: 0.45em;
-  font-size: 0.98rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: var(--ink-soft);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-}
-
-
-.article-prose p {
-  margin-block: 0;
-}
-
-.article-prose strong {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.article-prose em {
-  color: var(--ink-soft);
-}
-
 .article-prose blockquote {
-  margin: 1.6rem 0;
-  padding: 0.4rem 0 0.4rem 1.1rem;
-  border-left: 3px solid var(--tiger-yellow);
+  padding: 0.1rem 0 0.1rem 1.2rem;
+  border-left: 4px solid var(--red);
+  border-radius: 6px 0 0 4px;
   color: var(--ink-soft);
-  font-style: italic;
+}
+
+.article-prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .article-prose ul,
 .article-prose ol {
-  margin: 0 0 1em;
-  padding-left: 1.6em;
+  padding-left: 1.5em;
 }
 
 .article-prose li {
-  margin: 0.3em 0;
+  margin-block: 0.35em;
+}
+
+.article-prose li > :is(ul, ol) {
+  margin-block: 0.2em;
 }
 
 .article-prose li::marker {
-  color: var(--accent-strong);
+  color: var(--accent-text);
 }
 
-/* embed (XPost / LinkCard) の中の <a> はラッパーを子孫に持つだけで anchor 自身に
-   除外クラスが付いていないため、:not(.link-card):not(.x-post) では拾えない。
-   :where() で specificity を増やさず descendant 除外を入れる。 */
-.article-prose
-  a:not(.bare):not(.link-card):not(.x-post):not(
-    :where(.x-post-embed *, .link-card *)
-  ) {
-  color: var(--accent-strong);
-  background-image: none;
-  text-underline-offset: 4px;
-  transition: color 200ms ease, background-image 200ms ease;
+.article-prose :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--ink) 9%, transparent);
+  font-size: 0.86em;
 }
 
-.article-prose
-  a:not(.bare):not(.link-card):not(.x-post):not(
-    :where(.x-post-embed *, .link-card *)
-  ):hover {
-  background-image: linear-gradient(
-    to top,
-    var(--link-underline) 0,
-    var(--link-underline) 3px,
-    transparent 3px
-  );
-}
-
-.article-prose .x-post-embed a,
-.article-prose .link-card a {
-  background-image: none !important;
-  text-decoration: none;
-}
-
-.article-prose img {
-  margin: 1.4rem auto;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-soft);
-}
-
-.article-prose .link-card img,
-.article-prose .x-post-embed img {
-  margin: 0;
-  border: 0;
-  border-radius: inherit;
-}
-
-.article-prose figure {
-  margin: 1.6rem 0;
-  text-align: center;
-}
-
-.article-prose figcaption {
-  margin-top: 0.4rem;
-  font-size: 0.84rem;
-  color: var(--muted);
+.article-prose p > img {
+  margin-block: 0.6rem;
+  border: 3px solid var(--ink);
+  border-radius: var(--wobble);
 }
 
 .article-prose hr {
-  position: relative;
+  height: 5px;
   border: 0;
-  margin: 3rem 0;
-  height: 1px;
-  background: repeating-linear-gradient(
-    to right,
-    color-mix(in oklab, var(--line) 70%, transparent) 0 6px,
-    transparent 6px 12px
-  );
-}
-
-.article-prose hr::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 32px;
-  height: 32px;
-  background: var(--bg) url("/images/effect-yellow-sparkle.png") center / 18px
-    18px no-repeat;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 0 0 50% 50% / 0 0 5px 5px;
+  margin-block: 3rem;
 }
 
 /* 幅の広い表はページ全体を広げず表だけ横スクロール (GitHub と同じ手法) */
 .article-prose table {
   display: block;
   width: max-content;
-  max-width: 100%;
+  max-width: min(100%, var(--content-width));
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 0.92rem;
-  margin: 1.4rem 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
 }
 
 .article-prose th,
 .article-prose td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
   text-align: left;
-  padding: 0.55rem 0.8rem;
-  border-bottom: 1px solid var(--line-soft);
 }
 
 .article-prose th {
-  font-family: var(--font-sans);
+  border-bottom: 2.5px solid var(--ink);
   font-weight: 700;
-  color: var(--ink);
-  background: var(--bg-soft);
+}
+
+@media (max-width: 640px) {
+  .article-prose {
+    font-size: 1rem;
+    line-height: 1.95;
+  }
+
+  .article-prose h2 {
+    font-size: 1.55rem;
+  }
+
+  .article-prose h3 {
+    font-size: 1.25rem;
+  }
 }

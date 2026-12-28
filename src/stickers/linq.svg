@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 52">
+  <path class="sticker-line" d="M26 0H86Q112 0 112 26V26Q112 52 86 52H26Q0 52 0 26V26Q0 0 26 0Z" style="--edge:12px"/>
+  <path class="sticker-edge sticker-shape" d="M26 0H86Q112 0 112 26V26Q112 52 86 52H26Q0 52 0 26V26Q0 0 26 0Z" stroke-width="12"/>
+  <path d="M26 0H86Q112 0 112 26V26Q112 52 86 52H26Q0 52 0 26V26Q0 0 26 0Z" fill="#7c4dff" />
+  <text x="56" y="36" font-size="29" fill="#fff" text-anchor="middle" font-weight="400" font-family="Dela Gothic One,sans-serif" >linQ</text>
+</svg>
