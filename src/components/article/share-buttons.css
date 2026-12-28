@@ -12,15 +12,17 @@
   border-radius: 50% 46% 52% 48%;
   background: var(--paper);
   color: var(--ink);
-  transition: background-color 180ms ease, transform 220ms var(--ease-spring);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 220ms var(--ease-spring);
 }
 
 .share-buttons__icon:hover {
-  background: var(--marker);
+  border-color: var(--hover-line);
+  background: var(--hover-bg);
   transform: rotate(-6deg);
 }
 
 .share-buttons__icon[data-state="copied"] {
+  border-color: var(--ink);
   background: var(--mint);
-  color: #111;
+  color: var(--on-color);
 }

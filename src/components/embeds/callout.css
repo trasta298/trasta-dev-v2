@@ -1,5 +1,5 @@
 .callout {
-  --callout-color: var(--focus);
+  --callout-color: var(--blue);
   padding: 0.9rem 1.2rem 1rem;
   border: 2.5px solid var(--callout-color);
   border-radius: var(--wobble);
@@ -15,7 +15,7 @@
 }
 
 .callout--kitten {
-  --callout-color: #ffb400;
+  --callout-color: var(--amber);
 }
 
 .callout__label {

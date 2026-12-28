@@ -63,7 +63,6 @@
   padding: 0.1rem 0 0.1rem 1.2rem;
   border-left: 4px solid var(--red);
   border-radius: 6px 0 0 4px;
-  color: var(--ink-soft);
 }
 
 .article-prose blockquote > :last-child {
@@ -84,13 +83,13 @@
 }
 
 .article-prose li::marker {
-  color: var(--accent-text);
+  color: var(--red-text);
 }
 
 .article-prose :not(pre) > code {
   padding: 0.1em 0.4em;
   border-radius: 5px;
-  background: color-mix(in oklab, var(--ink) 9%, transparent);
+  background: var(--code-chip);
   font-size: 0.86em;
 }
 

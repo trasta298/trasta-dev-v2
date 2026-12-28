@@ -68,7 +68,7 @@ export function ThemeToggle({ label }: { label: string }) {
         <path
           d="M24 5C13 6 9 17 15 25C20 31 28 30 32 25C22 26 17 15 24 5Z"
           fill="#ffe45c"
-          stroke="#f3efe4"
+          stroke="currentColor"
           strokeWidth="2.6"
           strokeLinejoin="round"
         />

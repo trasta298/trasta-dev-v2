@@ -23,12 +23,12 @@
 }
 
 .admin-list__post:hover {
-  color: var(--accent-text);
+  text-decoration: underline 3px var(--red);
 }
 
 .admin-list__post em {
   flex: none;
-  color: var(--accent-text);
+  color: var(--red-text);
   font-size: 0.9rem;
   font-style: normal;
 }
@@ -119,7 +119,7 @@
   display: block;
   min-height: 44px;
   padding: 0.5rem 0.8rem;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--ink-mute);
   border-radius: 8px;
   background: var(--paper);
   line-height: 1.6;
@@ -143,11 +143,12 @@
 }
 
 .editor-stickers button:hover {
-  background: var(--marker);
+  background: var(--hover-bg);
+  box-shadow: inset 0 0 0 1.5px var(--hover-line);
 }
 
 .editor-stickers button[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 3px var(--red);
+  box-shadow: inset 0 0 0 3px var(--ink);
 }
 
 .editor-stickers .sticker > svg {
@@ -240,15 +241,17 @@
   min-height: 40px;
   padding: 0 0.8rem;
   border-radius: 9px;
-  background: var(--bg-soft);
+  background: var(--surface);
 }
 
 .editor-block__tools button:hover,
 .photo-fields__layouts button:hover {
-  background: var(--marker);
+  background: var(--hover-bg);
+  box-shadow: inset 0 0 0 1.5px var(--hover-line);
 }
 
 .photo-fields__layouts button[aria-pressed="true"] {
+  box-shadow: none;
   background: var(--ink);
   color: var(--paper);
 }
@@ -296,11 +299,7 @@
 }
 
 .editor-bar__status[data-error="true"] {
-  color: #ff9d8f;
-}
-
-:root.dark .editor-bar__status[data-error="true"] {
-  color: #a3210d;
+  color: var(--inverse-red-text);
 }
 
 .editor-bar__button {
@@ -313,16 +312,16 @@
 }
 
 .editor-bar__button:hover {
-  background: color-mix(in srgb, var(--paper) 18%, transparent);
+  background: var(--inverse-hover-bg);
 }
 
 .editor-bar__button--publish {
   background: var(--red);
-  color: #111;
+  color: var(--on-color);
 }
 
 .editor-bar__button--publish:hover {
-  background: #ff7a66;
+  background: var(--red-hover);
 }
 
 .editor-bar__button:disabled {

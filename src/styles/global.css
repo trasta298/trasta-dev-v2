@@ -132,23 +132,25 @@ samp {
   font-size: 1.05rem;
   line-height: 1.4;
   text-decoration: none;
-  transition: transform 220ms var(--ease-spring), background-color 180ms ease;
+  transition: transform 220ms var(--ease-spring), background-color 180ms ease, border-color 180ms ease;
 }
 
 a.scribble:hover,
 button.scribble:hover {
-  background: var(--marker);
+  border-color: var(--hover-line);
+  background: var(--hover-bg);
   transform: rotate(-1.5deg);
 }
 
 .scribble--strong {
   background: var(--red);
-  color: #111;
+  color: var(--on-color);
 }
 
 a.scribble--strong:hover,
 button.scribble--strong:hover {
-  background: #ff7a66;
+  border-color: var(--ink);
+  background: var(--red-hover);
 }
 
 .visually-hidden {

@@ -54,11 +54,12 @@
   line-height: 1.5;
   text-decoration: none;
   transform: rotate(var(--tilt));
-  transition: background-color 200ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .home__post:hover {
-  background: var(--marker);
+  border-color: var(--hover-line);
+  background: var(--hover-bg);
 }
 
 .home__post:last-child {

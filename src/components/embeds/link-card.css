@@ -5,11 +5,12 @@
   background: var(--paper);
   text-decoration: none;
   overflow: hidden;
-  transition: background-color 180ms ease, transform 220ms var(--ease-spring);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 220ms var(--ease-spring);
 }
 
 .link-card:hover {
-  background: var(--marker);
+  border-color: var(--hover-line);
+  background: var(--hover-bg);
   transform: rotate(-0.5deg);
 }
 
@@ -33,7 +34,7 @@
 .link-card__desc {
   display: -webkit-box;
   overflow: hidden;
-  color: var(--ink-soft);
+  color: var(--ink-mute);
   font-size: 0.88rem;
   line-height: 1.7;
   -webkit-box-orient: vertical;
@@ -51,6 +52,7 @@
 .link-card__thumb {
   flex: 0 0 150px;
   border-left: var(--rule);
+  border-color: inherit;
 }
 
 .link-card__thumb img {

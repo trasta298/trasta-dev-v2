@@ -95,7 +95,7 @@
 }
 
 .note::backdrop {
-  background: rgba(10, 12, 20, 0.5);
+  background: var(--backdrop);
 }
 
 @keyframes note-in {
@@ -113,8 +113,8 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #111;
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .note__close svg {
@@ -164,5 +164,5 @@
 
 .note__error {
   margin: 0;
-  color: var(--accent-text);
+  color: var(--red-text);
 }

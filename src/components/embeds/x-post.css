@@ -27,11 +27,12 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   text-decoration: none;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .x-post-embed__fallback:hover {
-  background: var(--bg-soft);
+  border-color: var(--hover-line);
+  background: var(--hover-bg);
 }
 
 .x-post-embed__head {

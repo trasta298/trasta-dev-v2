@@ -2,7 +2,7 @@
   position: relative;
   border: 2.5px solid var(--ink);
   border-radius: var(--wobble);
-  background: var(--code-bg);
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -12,7 +12,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.1rem 0.5rem 0.1rem 1.1rem;
-  border-bottom: 1px solid var(--code-line);
+  border-bottom: 1px solid var(--line);
   color: var(--ink-mute);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -40,13 +40,15 @@
 }
 
 .code-block__copy:hover {
-  background: var(--marker);
+  background: var(--hover-bg);
+  box-shadow: inset 0 0 0 1.5px var(--hover-line);
   color: var(--ink);
 }
 
 .code-block__copy[data-state="copied"] {
+  box-shadow: none;
   background: var(--mint);
-  color: #111;
+  color: var(--on-color);
 }
 
 .code-block pre {
@@ -58,7 +60,7 @@
 .code-block pre code {
   display: block;
   min-width: max-content;
-  color: var(--code-fg);
+  color: var(--ink);
   font-size: 0.86rem;
   line-height: 1.75;
 }

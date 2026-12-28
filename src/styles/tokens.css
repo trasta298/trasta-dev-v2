@@ -1,37 +1,47 @@
 /* Design tokens — see docs/design-spec.md */
 
 :root {
-  /* base */
+  /* 面 */
   --paper: #ffffff;
+  --surface: #f5f7fa;
+  --code-chip: color-mix(in oklab, var(--ink) 9%, transparent);
+  --backdrop: rgba(10, 12, 20, 0.5);
+
+  /* 文字 */
   --ink: #111111;
-  --ink-soft: #35373c;
   --ink-mute: #5b5f68;
-  --line: #c9ced8;
-  --line-soft: #e4e8ef;
+  --red-text: #c42d17;
+  --on-color: #111111;
+
+  /* 線 */
+  --line: #d3d8e1;
   --dot: #cfdcee;
 
-  /* accents */
+  /* 差し色 */
   --red: #ff4b33;
   --marker: #ffe45c;
-  --accent-text: #c42d17;
-  --focus: #2b6cff;
+  --amber: #ffb400;
   --mint: #14b374;
+  --blue: #2b6cff;
 
-  /* surfaces */
-  --bg-soft: #f5f7fa;
-  --card: var(--paper);
-  --code-bg: #f5f7fa;
-  --code-fg: #1a1a1a;
-  --code-line: #dfe4ec;
+  /* 操作 */
+  --hover-bg: var(--marker);
+  --hover-line: var(--ink);
+  --red-hover: #ff7a66;
+  --focus: var(--blue);
   --selection: rgba(255, 228, 92, 0.6);
+
+  /* 紙と文字の色を入れ替えた帯の上で使う */
+  --inverse-hover-bg: color-mix(in srgb, var(--paper) 18%, transparent);
+  --inverse-red-text: #ff8a78;
 
   /* 手描きの枠 */
   --rule: 2.5px solid var(--ink);
   --wobble: 14px 9px 16px 8px / 9px 15px 8px 14px;
 
   /* シールの白フチの外側。暗い紙では線を紙に溶かし、白フチだけを見せる */
-  --sticker-line: #111111;
-  --title-shadow: #111111;
+  --sticker-line: var(--ink);
+  --title-shadow: var(--ink);
 
   /* layout */
   --content-width: 640px;
@@ -51,23 +61,25 @@
 
 :root.dark {
   --paper: #0f1116;
-  --ink: #f3efe4;
-  --ink-soft: #d9d6cd;
-  --ink-mute: #a5a9b5;
-  --line: #4a505e;
-  --line-soft: #242832;
-  --dot: #2d333f;
+  --surface: #181b22;
+  --backdrop: rgba(0, 0, 0, 0.66);
 
-  --marker: #3d3a1c;
-  --accent-text: #ff8a78;
-  --focus: #7ba5ff;
+  --ink: #f1efe8;
+  --ink-mute: #a8abb4;
+  --red-text: #ff8a78;
 
-  --bg-soft: #171a20;
-  --code-bg: #171a20;
-  --code-fg: #ece8dd;
-  --code-line: #2d333f;
-  --selection: rgba(255, 228, 92, 0.28);
+  --line: #363c49;
+  --dot: #2a303c;
 
-  --sticker-line: #0f1116;
+  --blue: #7ba5ff;
+
+  /* 黄色は暗い紙に薄く敷くと濁るので、面は紙と同じ青みで明るくし、黄色は線だけに使う */
+  --hover-bg: #262c39;
+  --hover-line: var(--marker);
+  --selection: rgba(123, 165, 255, 0.35);
+
+  --inverse-red-text: #b3260f;
+
+  --sticker-line: var(--paper);
   --title-shadow: #8a2416;
 }
