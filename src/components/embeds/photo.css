@@ -2,8 +2,12 @@
   margin-block: 2.4rem;
 }
 
+.photo .zoom,
 .photo img {
   width: 100%;
+}
+
+.photo img {
   border: 3px solid var(--ink);
   border-radius: var(--wobble);
 }

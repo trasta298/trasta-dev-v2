@@ -93,8 +93,11 @@
   font-size: 0.86em;
 }
 
-.article-prose p > img {
+.article-prose p > .zoom {
   margin-block: 0.6rem;
+}
+
+.article-prose p > .zoom img {
   border: 3px solid var(--ink);
   border-radius: var(--wobble);
 }

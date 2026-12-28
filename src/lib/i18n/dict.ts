@@ -3,13 +3,14 @@ import type { Locale } from './locale'
 type Dict = {
   nav: { label: string; home: string; blog: string; works: string; about: string }
   theme: { label: string }
+  close: string
+  zoom: (alt: string) => string
   home: {
     lead: string
     shake: string
     pens: { group: string; names: ReadonlyArray<string> }
     doodle: { title: string; peel: string; share: string; unshare: string; by: string }
     more: string
-    close: string
     failed: string
   }
   blog: {
@@ -47,6 +48,8 @@ export const DICT: Record<Locale, Dict> = {
       about: 'どんな人',
     },
     theme: { label: '明るさを切り替える' },
+    close: '閉じる',
+    zoom: (alt) => (alt ? `${alt} を拡大` : '画像を拡大'),
     home: {
       lead: '新しくて面白そうなものを、ちょこちょこ作っています。',
       shake: 'ゆらす',
@@ -59,7 +62,6 @@ export const DICT: Record<Locale, Dict> = {
         by: 'trasta が描きました',
       },
       more: 'くわしく見る',
-      close: '閉じる',
       failed: '保存できませんでした。管理画面でログインし直してください。',
     },
     blog: {
@@ -117,6 +119,8 @@ export const DICT: Record<Locale, Dict> = {
   en: {
     nav: { label: 'menu', home: 'home', blog: 'blog', works: 'works', about: 'about' },
     theme: { label: 'toggle theme' },
+    close: 'close',
+    zoom: (alt) => (alt ? `enlarge: ${alt}` : 'enlarge image'),
     home: {
       lead: 'i tinker on new things that look fun.',
       shake: 'shake',
@@ -129,7 +133,6 @@ export const DICT: Record<Locale, Dict> = {
         by: 'drawn by trasta',
       },
       more: 'read more',
-      close: 'close',
       failed: 'could not save. please sign in again from the admin page.',
     },
     blog: {

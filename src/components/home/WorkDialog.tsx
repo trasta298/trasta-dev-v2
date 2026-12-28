@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { localizePath, type Locale } from '../../lib/i18n/locale'
 import { getDict } from '../../lib/i18n/dict'
-import { NoteDialog } from './NoteDialog'
+import { Dialog } from '../dialog/Dialog'
 import type { BoardWork } from './StickerBoard'
 
 export function WorkDialog({
@@ -16,7 +16,7 @@ export function WorkDialog({
   const dict = getDict(locale)
   const { title, description, image } = work.frontmatter
   return (
-    <NoteDialog label={title} closeLabel={dict.home.close} onClose={onClose}>
+    <Dialog className="note" label={title} onClose={onClose}>
       {image ? <img className="note__image" src={image} alt="" /> : null}
       <div className="note__body">
         <h2>{title}</h2>
@@ -29,6 +29,6 @@ export function WorkDialog({
           {dict.home.more}
         </Link>
       </div>
-    </NoteDialog>
+    </Dialog>
   )
 }

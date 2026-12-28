@@ -6,6 +6,7 @@
   --surface: #f5f7fa;
   --code-chip: color-mix(in oklab, var(--ink) 9%, transparent);
   --backdrop: rgba(10, 12, 20, 0.5);
+  --backdrop-photo: rgba(10, 12, 20, 0.82);
 
   /* 文字 */
   --ink: #111111;
