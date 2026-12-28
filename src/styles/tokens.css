@@ -50,24 +50,24 @@
 }
 
 :root.dark {
-  --paper: #15171d;
+  --paper: #0f1116;
   --ink: #f3efe4;
   --ink-soft: #d9d6cd;
   --ink-mute: #a5a9b5;
   --line: #4a505e;
-  --line-soft: #2a2e38;
-  --dot: #333947;
+  --line-soft: #242832;
+  --dot: #2d333f;
 
   --marker: #3d3a1c;
   --accent-text: #ff8a78;
   --focus: #7ba5ff;
 
-  --bg-soft: #1d2027;
-  --code-bg: #1d2027;
+  --bg-soft: #171a20;
+  --code-bg: #171a20;
   --code-fg: #ece8dd;
-  --code-line: #333947;
+  --code-line: #2d333f;
   --selection: rgba(255, 228, 92, 0.28);
 
-  --sticker-line: #15171d;
+  --sticker-line: #0f1116;
   --title-shadow: #8a2416;
 }

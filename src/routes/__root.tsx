@@ -54,7 +54,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <meta
           name="theme-color"
           media="(prefers-color-scheme: dark)"
-          content="#15171d"
+          content="#0f1116"
         />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {import.meta.env.PROD ? (
