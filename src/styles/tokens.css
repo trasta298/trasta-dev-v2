@@ -41,6 +41,7 @@
 
   /* シールの白フチの外側。暗い紙では線を紙に溶かし、白フチだけを見せる */
   --sticker-line: var(--ink);
+  --title-shadow: var(--ink);
 
   /* layout */
   --content-width: 640px;
@@ -80,4 +81,5 @@
   --inverse-red-text: #b3260f;
 
   --sticker-line: var(--paper);
+  --title-shadow: #8a2416;
 }
