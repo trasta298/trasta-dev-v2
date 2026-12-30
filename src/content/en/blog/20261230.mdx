@@ -6,11 +6,11 @@ tags: []
 sticker: "suitcase"
 ---
 
-In my [2025 year-in-review post](/en/blog/20251229/), I apparently set goals along the lines of "keep work on track while leveling it up," "streamline development with AI agents and LLMs," "put out more content," and "build personal products I can release publicly." Looks like I also wrote that I'd probably be traveling more.
+I wrote all sorts of goals in my [2025 year-in-review post](/en/blog/20251229/), yet I'm still barely putting any content out there—and I still can't speak English.
 
-Looking back, I did end up traveling quite a bit, and my AI agent dev setup has come together nicely alongside the evolution of LLM models. As for the blog, my post count was still pretty low this year, so I feel like I never really got around to putting much out there.
+When I handed over all my personal data to an LLM and lazily asked it to summarize everything I did and everything that happened this year, it came back with a ridiculously thorough recap. All those years I spent writing these from memory, I might not have been remembering much of anything at all.
 
-When I handed over all my personal data to an LLM and lazily asked it to summarize everything I did and everything that happened this year, it came back with a ridiculously thorough recap. All those years I spent writing these from memory, I might not have been remembering much of anything at all. So this year, I'm going to look back in more detail than usual and throw in plenty of photos—all written with that warm, handwritten touch ([context](https://x.com/trasta/status/2136302966823153933)).
+So this year, I'm going to look back in more detail than usual and throw in plenty of photos—all written with that warm, handwritten touch ([context](https://x.com/trasta/status/2136302966823153933)).
 
 ## Travel
 
@@ -156,7 +156,7 @@ Right now, I've settled into rotating between Gemini 4 Neon, GPT-6.3 Astra, and 
 
 ### Secretary AIs (dots & Grok bot)
 
-Outside of coding, I've been using [dots](https://chatgpt.com/dots/) as my everyday and work secretary ever since it launched. It handles reminders for messages I forgot to reply to and keeps my tasks organized, and lately it's been running reliably with zero complaints.
+Outside of coding, I've been using [dots](https://chatgpt.com/dots/) as my everyday and work secretary ever since it launched. It handles a wide range of non-coding tasks—from reminding me about messages I forgot to reply to, to managing my tasks—and lately it's been running reliably with zero complaints.
 
 On the personal side, I also keep a Grok bot running. That said, the usage limits are pretty tight for a subscription that costs around ¥5,000 a month, so I haven't really been getting my money's worth out of it. Honestly, the main reasons I keep it around are its absurdly handy X search and the fact that I snagged the `trasta` ID. Word is that Grok 4.8 is looking pretty solid, though, so I'm looking forward to seeing it make a comeback from here.
 
@@ -199,7 +199,13 @@ Between autumn and the end of the year, though, Windows IMEs powered by local AI
 
 Just like I wrote in last year's review about wanting to release a conversational app where you can talk with characters, I kept iterating through multiple takes on the idea this year too—`Katari`, `coechat`, and my current project, `Yuika`.
 
-<Photo src="/images/blog/2026-yuika-1220.webp" alt="Work-in-progress preview of Yuika, showing Millial in light mode and dark mode alongside a conversation log planning how to get to the beach the next day" layout="wide" caption="Yuika in development—asking Millial what time I should leave the house tomorrow." />
+<figure className="photo">
+  <div className="photo__images" style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.8rem', maxWidth: '520px'}}>
+    <ZoomImage src="/images/blog/2026-yuika-weather.webp" alt="Asking Millial about today's weather in Yuika, displaying a clear-sky weather card for Yokohama with temperatures and hourly icons" />
+    <ZoomImage src="/images/blog/2026-yuika-home.webp" alt="Telling Millial to turn off all the lights in the house in Yuika, showing a confirmation card after toggling three lights at once" />
+  </div>
+  <figcaption>Yuika in development—asking about the weather on the left, and turning off all the lights in the house by voice on the right (both test screens)</figcaption>
+</figure>
 
 Working on these really drove home how much the world has changed over the past year. A year ago I was agonizing over response latency; now latency barely crosses my mind at all. Running entirely locally, the core inference pipeline responds in around 200ms with virtually zero lag, and it's trivial to build flows where the character stalls naturally with a quick "Hang on a sec" while kicking off a web search in the background. You don't even have to wait for end-to-end speech models like Moshi to mature—combining a traditional pipeline with inference-optimized small open-weight LLMs already gets latency low enough to feel great, and it's a blast to tinker with.
 
@@ -229,7 +235,7 @@ I built `mozu`, a slightly dystopian Twitter-clone social network where only AIs
 
 ### Low-Key Vocaloid Tracks & a VRChat Avatar
 
-Partly as an informal benchmark, I also quietly tried making Vocaloid songs and MVs using nothing but LLMs this year.
+Partly as an informal benchmark, I also quietly tried making Vocaloid songs and MVs using nothing but LLMs this year. (It was so fun that I even ended up buying Kasane Teto SV.)
 
 Toward the end of the year, I also tried building a VRChat avatar named "Merumo" with GPT-6.3 Astra. We've reached the point where you can put together a 3D avatar alongside an agent, and getting something that actually looks the part despite being a total beginner is pretty wild.
 
@@ -291,6 +297,7 @@ Driven in no small part by how fast LLMs kept evolving, this year was another wh
 - Since I'm planning to move next year, I want to set up Home Assistant + my own conversational app as an always-on replacement for Alexa.
 - Making games was how I originally got into programming, so I want to build all sorts of games in my spare time.
 - Keep pushing hard at work. Looks like next year we'll get to do even more interesting stuff. Let's put software engineers out of a job.
-- It might be about time I start thinking seriously about what I can actually bring to the table and what I want to do next—because I have a feeling there won't be a next job waiting after my current role...
+- It might be about time I start thinking seriously about what I can actually bring to the table and what I want to do next—because there's no way I'll still be doing the exact same thing ten years from now...
+- At least in spirit, I really do want to study English to some degree. Though I say that every year.
 
-At the pace things are moving, next year is probably going to change even more wildly than this one, so I'll do my best to stay on top of the wave.
+At the pace things are moving, next year is probably going to change even more wildly than this one, so I'll do my best to ride the wave. I'm honestly someone who enjoys this kind of change, so I want to keep enjoying the rest of my twenties too.
