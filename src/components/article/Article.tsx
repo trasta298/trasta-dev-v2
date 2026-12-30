@@ -43,6 +43,7 @@ export const articleComponents: MDXComponents = {
   XPost,
   Callout,
   Photo,
+  ZoomImage,
 }
 
 export function Article({ children }: { children: ReactNode }) {
