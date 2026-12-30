@@ -51,7 +51,5 @@
     order: 2;
     position: sticky;
     top: 6rem;
-    max-height: calc(100dvh - 8rem);
-    overflow-y: auto;
   }
 }

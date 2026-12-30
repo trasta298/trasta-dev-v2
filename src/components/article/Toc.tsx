@@ -12,6 +12,7 @@ export function Toc({
 }) {
   const [activeId, setActiveId] = useState<string | null>(items[0]?.id ?? null)
   const [open, setOpen] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -20,19 +21,45 @@ export function Toc({
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => Boolean(el))
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-        if (visible?.target.id) setActiveId(visible.target.id)
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0, 1] },
-    )
+    const update = () => {
+      // 縦に長い画面では、最後の見出しが境目に届く前にページが終わる
+      const atEnd =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      // 目次から飛んだ見出しは scroll-margin-top の位置で止まるので、そこを現在地の境目にする
+      const current = atEnd
+        ? headings.at(-1)
+        : headings
+            .filter(
+              (h) =>
+                h.getBoundingClientRect().top <= parseFloat(getComputedStyle(h).scrollMarginTop) + 8,
+            )
+            .at(-1)
+      setActiveId(current?.id ?? items[0].id)
+    }
 
-    headings.forEach((h) => observer.observe(h))
-    return () => observer.disconnect()
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [items])
+
+  useEffect(() => {
+    const nav = navRef.current
+    const link = nav?.querySelector('[aria-current]')
+    // 目次を操作している最中に動かすと、狙ったリンクが逃げる
+    if (!nav || !link || nav.matches(':hover, :has(:focus-visible)')) return
+
+    const view = nav.getBoundingClientRect()
+    const target = link.getBoundingClientRect()
+    const fade = parseFloat(getComputedStyle(nav).paddingTop)
+    if (target.top >= view.top + fade && target.bottom <= view.bottom - fade) return
+    // scrollIntoView はページ本体まで動かすので使わない
+    nav.scrollBy({ top: (target.top + target.bottom - view.top - view.bottom) / 2 })
+  }, [activeId])
 
   function jumpAfterClose(e: MouseEvent<HTMLAnchorElement>, id: string) {
     const panel = panelRef.current
@@ -62,7 +89,7 @@ export function Toc({
   if (items.length === 0) return null
 
   return (
-    <nav className="toc" aria-label={label}>
+    <nav ref={navRef} className="toc" aria-label={label}>
       <button
         type="button"
         className="toc__toggle"
@@ -81,14 +108,11 @@ export function Toc({
       >
         <ol className="toc__list">
           {items.map((item) => (
-            <li
-              key={item.id}
-              data-depth={item.depth}
-              data-active={item.id === activeId ? 'true' : 'false'}
-            >
+            <li key={item.id} data-depth={item.depth}>
               <a
                 href={`#${item.id}`}
                 className="bare"
+                aria-current={item.id === activeId ? 'location' : undefined}
                 onClick={(e) => jumpAfterClose(e, item.id)}
               >
                 {item.text}

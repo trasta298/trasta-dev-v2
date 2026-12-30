@@ -1,6 +1,6 @@
 .toc {
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
 
 .toc__toggle {
@@ -9,29 +9,74 @@
 
 .toc__list {
   display: grid;
-  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.toc__list li[data-depth="3"] {
-  padding-left: 1rem;
+.toc__list li {
+  border-left: 2px solid var(--line);
+}
+
+.toc__list li[data-depth="2"]:not(:first-child) {
+  padding-top: 0.6rem;
 }
 
 .toc__list a {
-  display: inline-block;
+  position: relative;
+  display: block;
+  padding: 0.25rem 0 0.25rem 0.9rem;
   color: var(--ink-mute);
+  text-wrap: pretty;
+}
+
+.toc__list li[data-depth="2"] > a {
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.12em;
+}
+
+.toc__list li[data-depth="3"] > a {
+  padding-left: 1.7rem;
 }
 
 .toc__list a:hover {
   color: var(--ink);
+  text-decoration: underline 2px var(--red);
 }
 
-.toc__list li[data-active="true"] > a {
+.toc__list a[aria-current] {
   color: var(--ink);
-  font-weight: 700;
-  text-decoration: underline 3px var(--red);
+}
+
+.toc__list a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem auto 0.2rem -3px;
+  width: 4px;
+  border-radius: 3px 2px 3px 2px;
+  background: var(--red);
+}
+
+@media (min-width: 1100px) {
+  .toc {
+    /* 端のぼかしは同じ高さの余白に重ねる。先頭と末尾では余白だけがぼけ、途中では続きの文字がぼける */
+    --toc-fade: 2rem;
+    /* overflow で現在地の印とフォーカス枠が切れないための幅 */
+    --toc-bleed: 8px;
+    max-height: calc(100dvh - 4rem);
+    margin: calc(-1 * var(--toc-fade)) calc(-1 * var(--toc-bleed));
+    padding: var(--toc-fade) var(--toc-bleed);
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scroll-padding-block: var(--toc-fade);
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      transparent,
+      #000 var(--toc-fade) calc(100% - var(--toc-fade)),
+      transparent
+    );
+  }
 }
 
 @media (max-width: 1099px) {
@@ -72,14 +117,10 @@
   }
 
   .toc__list li:first-child {
-    padding-top: 0.2rem;
+    margin-top: 0.2rem;
   }
 
   .toc__list li:last-child {
-    padding-bottom: 1rem;
-  }
-
-  .toc__list a {
-    padding-block: 0.25rem;
+    margin-bottom: 1rem;
   }
 }
